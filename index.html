@@ -12,11 +12,11 @@
 <meta name="apple-mobile-web-app-title" content="Spend Control">
 <meta name="format-detection" content="telephone=no">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" type="image/png" href="icons/icon-192.png">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<link rel="preload" href="fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/inter-tight-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
-<style>@font-face{font-family:'Inter';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/inter-latin-400-normal.woff2) format('woff2')}@font-face{font-family:'Inter';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/inter-latin-500-normal.woff2) format('woff2')}@font-face{font-family:'Inter';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/inter-latin-600-normal.woff2) format('woff2')}@font-face{font-family:'Inter';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/inter-latin-700-normal.woff2) format('woff2')}@font-face{font-family:'Inter Tight';font-style:normal;font-weight:300;font-display:swap;src:url(fonts/inter-tight-latin-300-normal.woff2) format('woff2')}@font-face{font-family:'Inter Tight';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/inter-tight-latin-400-normal.woff2) format('woff2')}@font-face{font-family:'Inter Tight';font-style:normal;font-weight:600;font-display:swap;src:url(fonts/inter-tight-latin-600-normal.woff2) format('woff2')}@font-face{font-family:'Inter Tight';font-style:normal;font-weight:700;font-display:swap;src:url(fonts/inter-tight-latin-700-normal.woff2) format('woff2')}
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="inter-tight-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:'Inter';font-style:normal;font-weight:400;font-display:swap;src:url(inter-latin-400-normal.woff2) format('woff2')}@font-face{font-family:'Inter';font-style:normal;font-weight:500;font-display:swap;src:url(inter-latin-500-normal.woff2) format('woff2')}@font-face{font-family:'Inter';font-style:normal;font-weight:600;font-display:swap;src:url(inter-latin-600-normal.woff2) format('woff2')}@font-face{font-family:'Inter';font-style:normal;font-weight:700;font-display:swap;src:url(inter-latin-700-normal.woff2) format('woff2')}@font-face{font-family:'Inter Tight';font-style:normal;font-weight:300;font-display:swap;src:url(inter-tight-latin-300-normal.woff2) format('woff2')}@font-face{font-family:'Inter Tight';font-style:normal;font-weight:400;font-display:swap;src:url(inter-tight-latin-400-normal.woff2) format('woff2')}@font-face{font-family:'Inter Tight';font-style:normal;font-weight:600;font-display:swap;src:url(inter-tight-latin-600-normal.woff2) format('woff2')}@font-face{font-family:'Inter Tight';font-style:normal;font-weight:700;font-display:swap;src:url(inter-tight-latin-700-normal.woff2) format('woff2')}
 
 :root{color-scheme:dark;--bg:#1a0f1f;--p1:#24162b;--p2:#2f1e38;--p3:#3b2846;--ln:#4a355a;--ink:#fff;--mu:#c6b4d2;--du:#8f7aa8;--ro:#ff8fa3;--ok:#8fe3b8;--wa:#ffd27a;--ho:#ffa070;--bad:#ff5d78;--ff:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;--fd:'Inter Tight','Inter',system-ui,sans-serif}
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
@@ -95,7 +95,7 @@ main{padding:22px 32px 56px}#tabs{display:none}#top .mob{display:none}#top h1{fo
 .hero .big{font:300 clamp(52px,12vw,104px)/.95 var(--fd);letter-spacing:-.03em;margin:6px 0 14px;font-variant-numeric:tabular-nums}.hero .big small{font-size:.32em;font-weight:500;color:var(--mu);margin-right:.25em;letter-spacing:0}
 .hero .meta{color:var(--mu);font-size:15px;margin-top:10px}.hero .meta b{color:var(--ink);font-weight:600}
 .kp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.k{background:var(--p2);border-radius:16px;padding:12px 14px}.k p{font-size:13px;color:var(--mu)}.k strong{display:block;font:500 22px/1.2 var(--fd);margin-top:2px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.k em{display:block;font-style:normal;font-size:13px;color:var(--mu);margin-top:2px}
-@media(min-width:1000px){.hero{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);padding:30px;align-items:end}}
+@media(min-width:760px){.kp.k3{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(min-width:1000px){.hero{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);padding:30px;align-items:end}}
 .grid>.k{background:var(--p1);padding:16px 18px;border-radius:20px}.grid{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}@media(min-width:760px){.grid.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid.g3{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .card{background:var(--p1);border-radius:20px;padding:18px}.card>h2,.ch{display:flex;align-items:center;gap:10px;margin:0 0 14px}.ch h2{flex:1}.ch a,.ch .lnk{font-size:14px;color:var(--ro);text-decoration:none;background:none;border:0;padding:6px 0;font-weight:600}
 .sec{margin:28px 0 12px;display:flex;align-items:end;gap:12px;flex-wrap:wrap}.sec h2{font-size:24px;flex:1}
@@ -126,7 +126,7 @@ table{width:100%;border-collapse:collapse;font-size:15px}th{text-align:left;font
 details.box{background:var(--p1);border-radius:16px;padding:4px 16px;margin-top:16px}details.box summary{min-height:48px;display:flex;align-items:center;cursor:pointer;font-weight:600}
 </style>
 <script src="config.js"></script>
-<script src="lib/supabase.js"></script>
+<script src="supabase.js"></script>
 <script>
 (()=>{
 "use strict";
@@ -656,10 +656,10 @@ async function removeDemo(){
  await upsert('app/meta',{mode:'live',ua:iso()});
 }
 /* ===== UI helpers, shell, views ===== */
-const IC={home:'M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z',list:'M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01',chart:'M3 21h18M6 17v-5M11 17V6M16 17v-8M21 17v-3',plus:'M12 5v14M5 12h14',grid:'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z',food:'M7 3v8M4 3v5a3 3 0 0 0 6 0V3M7 11v10M17 21V3c-2 1.5-3 4.5-3 8h3',wallet:'M3 7h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM3 7l12-4v4M17 14h.01',q:'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM9.1 9a3 3 0 0 1 5.8 1c0 2-3 2-3 4M12 17h.01',repeat:'M17 2l4 4-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4M21 13v2a3 3 0 0 1-3 3H3',coins:'M12 3c4.4 0 8 1.3 8 3s-3.6 3-8 3-8-1.3-8-3 3.6-3 8-3zM4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6',file:'M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M8 13h8M8 17h5',spark:'M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2z',tag:'M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8zM7.5 7.5h.01',sliders:'M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1M15 4v4M9 10v4M17 16v4',x:'M18 6L6 18M6 6l12 12',left:'M15 18l-6-6 6-6',right:'M9 18l6-6-6-6',down:'M12 3v12M7 10l5 5 5-5M5 21h14',search:'M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM21 21l-4.3-4.3'};
+const IC={home:'M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z',list:'M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01',chart:'M3 21h18M6 17v-5M11 17V6M16 17v-8M21 17v-3',plus:'M12 5v14M5 12h14',grid:'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z',food:'M7 3v8M4 3v5a3 3 0 0 0 6 0V3M7 11v10M17 21V3c-2 1.5-3 4.5-3 8h3',wallet:'M3 7h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM3 7l12-4v4M17 14h.01',q:'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM9.1 9a3 3 0 0 1 5.8 1c0 2-3 2-3 4M12 17h.01',repeat:'M17 2l4 4-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4M21 13v2a3 3 0 0 1-3 3H3',coins:'M12 3c4.4 0 8 1.3 8 3s-3.6 3-8 3-8-1.3-8-3 3.6-3 8-3zM4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6',file:'M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M8 13h8M8 17h5',spark:'M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2z',tag:'M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8zM7.5 7.5h.01',sliders:'M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1M15 4v4M9 10v4M17 16v4',x:'M18 6L6 18M6 6l12 12',left:'M15 18l-6-6 6-6',right:'M9 18l6-6-6-6',down:'M12 3v12M7 10l5 5 5-5M5 21h14',search:'M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM21 21l-4.3-4.3',cash:'M2 6h20v12H2zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6 12h.01M18 12h.01'};
 const ic=n=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${IC[n]}"/></svg>`;
-const NAV=[['home','Home','home','Overview'],['activity','Activity','list'],['stats','Analytics','chart'],['food','Food','food'],['budgets','Budgets','wallet','Control'],['check','Do I need this?','q'],['bills','Bills & recurring','repeat'],['savings','Savings & goals','coins','Money'],['reports','Reports','file'],['coach','Coach','spark'],['cats','Categories','tag','Setup'],['prefs','Preferences','sliders']];
-const TITLES={home:'This month',activity:'Activity',stats:'Analytics',food:'Food spending',budgets:'Budgets',check:'Do I really need this?',bills:'Bills & recurring',savings:'Savings & goals',reports:'Reports',coach:'Your coach',cats:'Categories',prefs:'Preferences'};
+const NAV=[['home','Home','home','Overview'],['activity','Activity','list'],['stats','Analytics','chart'],['food','Food','food'],['budgets','Budgets','wallet','Control'],['check','Do I need this?','q'],['bills','Bills & recurring','repeat'],['salary','Salary','cash','Money'],['savings','Savings & goals','coins'],['reports','Reports','file'],['coach','Coach','spark'],['cats','Categories','tag','Setup'],['prefs','Preferences','sliders']];
+const TITLES={home:'This month',activity:'Activity',stats:'Analytics',food:'Food spending',budgets:'Budgets',check:'Do I really need this?',bills:'Bills & recurring',salary:'Your salary',savings:'Savings & goals',reports:'Reports',coach:'Your coach',cats:'Categories',prefs:'Preferences'};
 let view='home';
 
 function toast(msg,kind,action,label,ms){
@@ -749,6 +749,7 @@ V.home=()=>{
   ${kpi('Biggest category',cats[0]?esc(cats[0].name):'—',cats[0]?`${nf(cats[0].v)} · ${cats[0].sub} of spending`:'')}
  </div></section>
  ${al.length?`<div class="alerts">${al.join('')}</div>`:''}
+ ${homeSalary()}
  <div class="grid g2">
   <div class="card"><div class="ch"><h2>Where it went</h2><a href="#stats">Analytics</a></div>${cats.length?share(cats)+hbars(cats):emptyAdd('No spending recorded this month yet.')}</div>
   <div class="card"><div class="ch"><h2>Budget progress</h2><a href="#budgets">All budgets</a></div>${homeBudgets(ym)}</div>
@@ -1000,6 +1001,75 @@ V.savings=()=>{
  <div class="card">${goals.length?goals.map(([id,g])=>{const s=Object.values(g.adds||{}).reduce((a,x)=>a+(+x.m||0),0),t=+g.target||0,p=pct(s,t),ml=g.by&&g.by>D.T?Math.max(1,(+g.by.slice(0,4)-+D.T.slice(0,4))*12+(+g.by.slice(5,7)-+D.T.slice(5,7))):0;
   return`<div class="goal"><div class="row sb"><b style="font-size:17px">${esc(g.n)}</b><span class="amt">${nf(s)} / ${nf(t)}</span></div><div style="margin:8px 0">${prog({p:Math.min(p,100),lvl:p>=100?0:1})}</div><div class="row sb"><span class="mu xs">${Math.round(p)}% · ${s>=t?'Goal reached':nf(t-s)+' to go'}${g.by?` · by ${dayL(g.by)}${ml&&s<t?` · ${nf((t-s)/ml)} a month needed`:''}`:''}</span><span class="row"><button class="btn sm" type="button" data-act="goalAdd" data-id="${esc(id)}">+ Add money</button><button class="btn sm ghost" type="button" data-act="goalEdit" data-id="${esc(id)}">Edit</button></span></div></div>`;}).join(''):'<p class="mu sm">Create a goal — an emergency fund, a trip, a new laptop — and record each amount you set aside.</p>'}</div>`;
 };
+/* salary: pay cycles, where the salary goes, how much is kept */
+const payDay=()=>clamp(parseInt(D.P.payDay,10)||1,1,31);
+function cycleStart(ds){
+ const p=payDay(),ym=ds.slice(0,7),own=ym+'-'+pad(Math.min(p,dimYm(ym)));
+ if(ds>=own)return own;
+ const pm=ymAdd(ym,-1);return pm+'-'+pad(Math.min(p,dimYm(pm)));
+}
+function cycle(off){
+ let a=cycleStart(D.T);
+ for(let i=0;i<-(off||0);i++)a=cycleStart(addD(a,-1));
+ const nm=ymAdd(a.slice(0,7),1),b=addD(nm+'-'+pad(Math.min(payDay(),dimYm(nm))),-1);
+ const yr=a.slice(0,4)!==D.T.slice(0,4)||b.slice(0,4)!==D.T.slice(0,4);
+ return{a,b,cur:D.T>=a&&D.T<=b,label:payDay()===1?ymLabel(a.slice(0,7)):shortD(a)+' – '+shortD(b)+(yr?' '+b.slice(0,4):'')};
+}
+function salaryOf(C){
+ const list=D.inc.filter(i=>i.t>=C.a&&i.t<=C.b),sal=list.filter(i=>/salary/i.test(i.d));
+ let m=sumM(list),est=false;
+ if(!sal.length&&C.cur&&+D.P.income>0){m+=+D.P.income;est=true;}
+ return{m,est,sal:sumM(sal),other:sumM(list)-sumM(sal),list,recorded:sal.length>0};
+}
+function cycleStats(C){
+ const I=salaryOf(C),end=C.cur?D.T:C.b,L=exIn(C.a,end),spent=sumM(L);
+ const goals=Object.values(D.goals).filter(g=>g&&!g.x).reduce((s,g)=>s+Object.values(g.adds||{}).filter(x=>x&&x.t>=C.a&&x.t<=C.b).reduce((a,x)=>a+(+x.m||0),0),0);
+ const want=sumM(L.filter(isWant)),days=diffD(C.a,C.b)+1,el=C.cur?diffD(C.a,D.T)+1:days;
+ return{C,I,L,spent,goals,want,need:spent-want,kept:I.m-spent,avail:I.m-spent-goals,tg:targetOf(I.m),days,el,left:days-el};
+}
+function salaryBar(X){
+ const cats=byKey(X.L,e=>e.c).map(g=>({name:cName(g.k),v:g.m,col:cCol(g.k)}));
+ const segs=cats.slice();
+ if(X.goals>0)segs.push({name:'Moved to savings goals',v:X.goals,col:'#8fe3b8'});
+ if(X.avail>0)segs.push({name:X.C.cur?'Not spent yet':'Left over',v:X.avail,col:'#4a355a'});
+ const base=Math.max(X.I.m,X.spent+X.goals,1);
+ return`<div class="share" style="height:22px;border-radius:8px;margin:14px 0 8px">${segs.map(s=>`<i style="width:${(s.v/base*100).toFixed(2)}%;background:${okCol(s.col)}" title="${esc(s.name)}"></i>`).join('')}</div>
+ ${X.I.m&&X.spent+X.goals>X.I.m?`<p class="sm tl l4" style="margin-bottom:8px">Spending and savings are ${nf(X.spent+X.goals-X.I.m)} more than this cycle's income.</p>`:''}
+ <div class="row" style="gap:6px 14px;font-size:13px;color:var(--mu)">${segs.map(s=>`<span style="display:inline-flex;align-items:center;gap:6px"><i style="width:10px;height:10px;border-radius:3px;background:${okCol(s.col)}"></i>${esc(s.name)} ${X.I.m?Math.round(pct(s.v,X.I.m))+'%':nf(s.v)}</span>`).join('')}</div>`;
+}
+V.salary=()=>{
+ const off=S.ui.salOff||0,C=cycle(off),X=cycleStats(C),I=X.I,P=D.P,T=D.T;
+ const tS=C.cur?sumM(exIn(T,T)):0,bills=sumM(X.L.filter(e=>e.c==='bills'));
+ const billsDue=C.cur?D.due.filter(d=>d.d>T&&d.d<=C.b).reduce((s,d)=>s+(+d.r.m||0),0):0;
+ const daily=X.el?(X.spent-bills)/X.el:0,proj=C.cur?Math.round(X.spent+daily*X.left+billsDue):X.spent,projKept=I.m-proj;
+ const allowToday=C.cur&&I.m?Math.max(0,(I.m-X.tg-(X.spent-tS)-billsDue)/(X.left+1)):0;
+ const rows=byKey(X.L,e=>e.c).map(g=>({name:cName(g.k),v:g.m,col:cCol(g.k),sub:I.m?Math.round(pct(g.m,I.m))+'% of salary':''}));
+ const hist=[];for(let i=0;i<6;i++){const c=cycle(off-i),s=cycleStats(c);if(s.I.m||s.spent)hist.push(s);}
+ const guide=[['Needs',X.need,50,'#8fe3b8'],['Wants',X.want,30,'#ff8fa3'],[C.cur?'Kept so far':'Kept',Math.max(0,X.kept),20,'#c9a7ff']];
+ const head=I.m?`Of your ${nf(I.m)} ${I.other?'income':'salary'}, you've spent ${nf(X.spent)} (${Math.round(pct(X.spent,I.m))}%) and ${X.kept>=0?'kept '+nf(X.kept):'gone over by '+nf(-X.kept)}`:'Add your salary to see how it is spent and saved';
+ return`<div class="pnav"><button class="ib" type="button" data-act="salOff" data-d="-1" aria-label="Previous pay cycle">${ic('left')}</button><strong>${esc(C.label)}</strong><button class="ib" type="button" data-act="salOff" data-d="1" aria-label="Next pay cycle"${off>=0?' disabled':''}>${ic('right')}</button></div>
+ <section class="hero" style="grid-template-columns:minmax(0,1fr)"><div><p class="mu">${C.cur?`Pay cycle · day ${X.el} of ${X.days}`:'Pay cycle'}${I.est?' · using your expected salary until you record it':''}</p>
+ <h2 style="font:300 clamp(28px,5vw,44px)/1.1 var(--fd);letter-spacing:-.02em;margin:8px 0 4px">${esc(head)}</h2>
+ ${I.m?salaryBar(X):''}</div>
+ <div class="kp k3">${kpi(I.other?'Income':'Salary',nf(I.m),I.est?'expected':I.other?`salary ${nf(I.sal)} + other ${nf(I.other)}`:I.recorded?'recorded':'not recorded')}${kpi('Spent',nf(X.spent),I.m?Math.round(pct(X.spent,I.m))+'% of salary':`${X.L.length} purchases`)}${kpi('Moved to goals',nf(X.goals),'savings goal deposits')}${kpi(C.cur?'Left now':'Left over',`<span class="${X.avail<0?'tl l4':''}">${nf(X.avail)}</span>`,X.tg?`target savings ${nf(X.tg)}`:'no savings target')}${C.cur&&I.m?kpi('Safe to spend today',nf(Math.max(0,allowToday-tS)),`keeps your ${nf(X.tg)} target`):''}${C.cur&&I.m?kpi('Expected at cycle end',`<span class="${projKept<X.tg?'tl l3':''}">${nf(projKept)}</span>`,'kept, at your current pace'):''}</div></section>
+ ${!I.m||(!I.recorded&&C.cur)?`<div class="alerts"><div class="al"><i></i><span>${!P.income?'Enter your monthly salary and payday below.':'This cycle’s salary isn’t recorded yet — the expected amount is used.'}</span>${P.income?`<button type="button" data-act="salRec">Record ${nf(+P.income)}</button>`:''}</div></div>`:''}
+ <div class="grid g2">
+ <div class="card"><div class="ch"><h2>Where the salary went</h2></div>${rows.length?hbars(rows):'<p class="mu sm">No spending in this cycle yet.</p>'}${C.cur&&I.m?`<p class="sm mu" style="margin-top:14px">You're ${Math.round(pct(X.el,X.days))}% of the way through this pay cycle and have used ${Math.round(pct(X.spent,I.m))}% of your salary.${X.left?` At your current pace you'll keep about ${nf(projKept)} by ${shortD(C.b)}${billsDue?` (including ${nf(billsDue)} in bills still due)`:''}.`:''}</p>`:''}</div>
+ <div class="card"><div class="ch"><h2>Needs, wants, saving</h2></div>${I.m?`<div class="hb">${guide.map(([n,v,g,col])=>{const p=pct(v,I.m);return`<div class="hb-r"><div class="hb-t"><span class="hb-n"><i style="background:${col}"></i>${n}</span><span class="hb-v">${Math.round(p)}%<small>${nf(v)} · guide ${g}%</small></span></div><div class="hb-b" style="position:relative;overflow:visible"><i style="width:${Math.min(100,p).toFixed(1)}%;background:${col}"></i><b style="position:absolute;top:-3px;bottom:-3px;left:${g}%;width:2px;background:var(--ink);opacity:.7"></b></div></div>`;}).join('')}</div><p class="mu xs" style="margin-top:12px">The guide marks show the common 50/30/20 rule of thumb (50% needs, 30% wants, 20% savings), as a reference point only. Change what counts as a need or want under <a href="#cats">Categories</a>.</p>`:'<p class="mu sm">Add your salary to see this split.</p>'}</div>
+ <div class="card"><div class="ch"><h2>Your salary settings</h2></div><div class="form-grid">
+  <div><label class="lb" for="sl-inc">Monthly salary (${esc(P.cur)})</label><input id="sl-inc" data-ch="pref" data-k="income" data-t="amt" inputmode="decimal" placeholder="0.000" value="${inputAmt(+P.income||0)}"></div>
+  <div><label class="lb" for="sl-pd">Payday (day of month)</label><select id="sl-pd" data-ch="pref" data-k="payDay" data-t="int">${Array.from({length:31},(_,i)=>`<option value="${i+1}"${payDay()===i+1?' selected':''}>${i+1}${i+1===31?' (or last day)':''}</option>`).join('')}</select></div>
+ </div><p class="mu xs" style="margin-top:10px">Each pay cycle runs from payday to the day before the next payday. If your salary doesn't land on the same date every month, record it when it arrives — that amount is what counts.</p>
+ <div class="row" style="margin-top:12px"><button class="btn sm" type="button" data-act="incNew">+ Record salary or bonus</button><a class="btn sm ghost" href="#savings">Savings target &amp; goals</a></div>
+ ${I.list.length?`<div class="tx" style="margin-top:12px">${I.list.map(i=>`<div class="txr"><span class="dot" style="background:var(--ok)">+</span><span class="mid"><b>${esc(i.d)}</b><span>${dayL(i.t)}</span></span><span class="amt">${nf(i.m)}</span><button class="ib" type="button" data-act="incDel" data-id="${esc(i.id)}" data-ym="${i.ym}" aria-label="Delete income">×</button></div>`).join('')}</div>`:''}</div>
+ <div class="card"><div class="ch"><h2>Salary history</h2></div>${hist.length?`<table><thead><tr><th>Cycle</th><th class="r">Income</th><th class="r">Spent</th><th class="r">Kept</th><th class="r">Rate</th></tr></thead><tbody>${hist.map(h=>`<tr><td>${esc(h.C.label)}</td><td class="r">${h.I.m?nf(h.I.m)+(h.I.est?'*':''):'—'}</td><td class="r">${nf(h.spent)}</td><td class="r"><span class="${h.I.m&&h.kept<0?'tl l4':''}">${h.I.m?nf(h.kept):'—'}</span></td><td class="r"><span class="${h.I.m?(h.tg&&h.kept>=h.tg?'tl l0':h.kept<0?'tl l4':''):''}">${h.I.m?Math.round(pct(h.kept,h.I.m))+'%':'—'}</span></td></tr>`).join('')}</tbody></table><p class="mu xs" style="margin-top:8px">Rate = share of income kept (not spent). ${hist.some(h=>h.I.est)?'* expected salary, not yet recorded.':''}</p>`:'<p class="mu sm">Your past pay cycles will appear here.</p>'}</div>
+ </div>`;
+};
+function homeSalary(){
+ const C=cycle(0),X=cycleStats(C);
+ if(!X.I.m)return`<div class="card" style="margin-bottom:16px"><div class="ch"><h2>Your salary</h2><a href="#salary">Set up</a></div><p class="mu sm">Enter your monthly salary and payday to see how much of it you spend and how much you keep.</p></div>`;
+ return`<div class="card" style="margin-bottom:16px"><div class="ch"><h2>Your salary · ${esc(C.label)}</h2><a href="#salary">Details</a></div><p style="font-size:17px">Spent <b>${nf(X.spent)}</b> of <b>${nf(X.I.m)}</b>${X.I.est?' (expected)':''} · ${X.avail>=0?`<b class="tl l0">${nf(X.avail)}</b> not spent yet`:`<b class="tl l4">${nf(-X.avail)} over</b>`}${X.goals?` · ${nf(X.goals)} moved to goals`:''}</p>${salaryBar(X)}</div>`;
+}
 /* reports */
 function rep(ym){
  const C=monthCompare(ym),L=C.l,PL=C.pl,tot=sumM(L),ptot=sumM(PL),ch=chg(tot,ptot);
@@ -1273,7 +1343,7 @@ function payForm(k){
 function moreSheet(){openSheet(`${head('More')}<div class="more">${NAV.filter(([k])=>!['home','activity','stats'].includes(k)).map(([k,l,i])=>`<a href="#${k}">${ic(i)}${l}</a>`).join('')}</div>`,{type:'more'});}
 
 /* ---------- exports ---------- */
-const LIBS={xlsx:'lib/xlsx.full.min.js',jspdf:'lib/jspdf.umd.min.js',at:'lib/jspdf.plugin.autotable.min.js'};
+const LIBS={xlsx:'xlsx.full.min.js',jspdf:'jspdf.umd.min.js',at:'jspdf.plugin.autotable.min.js'};
 const LOADED={};
 function lib(k){return LOADED[k]||(LOADED[k]=new Promise((res,rej)=>{const s=document.createElement('script');s.src=LIBS[k];s.onload=res;s.onerror=()=>{delete LOADED[k];rej(new Error('could not load the export library'));};document.head.appendChild(s);}));}
 async function saveFile(name,data){
@@ -1408,6 +1478,8 @@ const A={
  recNew:()=>recForm(),recEdit:a=>recForm(a.dataset.id),
  recDel:async a=>{if(!await ask('Delete this recurring payment?','Past payments you confirmed stay in your history. Only future reminders stop.','Delete',1))return;await cfgSet('rec',{list:{[a.dataset.id]:{x:1,off:1}}});toast('Recurring payment deleted');},
  incNew:()=>incForm(),
+ salOff:a=>{S.ui.salOff=Math.min(0,(S.ui.salOff||0)+ +a.dataset.d);render();},
+ salRec:async()=>{const C=cycle(0),t=C.a<=D.T?C.a:D.T;await upsert(mPath(ymOf(t)),{inc:{[uid()]:{m:+D.P.income,d:'Salary',t}}});toast('Salary of '+nf(+D.P.income)+' recorded for '+shortD(t));},
  incQuick:async()=>{const id=uid();await upsert(mPath(ymOf(D.T)),{inc:{[id]:{m:+D.P.income,d:'Salary',t:D.T}}});toast('Salary recorded');},
  incDel:async a=>{if(!await ask('Delete this income entry?','It will no longer count toward this month\'s savings.','Delete',1))return;await upsert(mPath(a.dataset.ym),{inc:{[a.dataset.id]:{x:1}}});},
  goalNew:()=>goalForm(),goalEdit:a=>goalForm(a.dataset.id),goalAdd:a=>goalAddForm(a.dataset.id),
@@ -1544,17 +1616,18 @@ const localDl={save:async({filename,data})=>{
 }};
 function readCfg(){
  const c=window.SPEND_CONFIG||{};
- if(c.url&&c.key&&!/YOUR-|PASTE/i.test(c.url+c.key))return c;
+ if(c.url&&c.key&&!/YOUR-|PASTE/i.test(c.url+c.key)&&!/abcd1234/.test(c.url))return c;
+ if(c.url&&/abcd1234/.test(c.url))S.cfgMsg='config.js still has the example address (abcd1234). Replace it with your own Project URL and publishable key from Supabase.';
  try{const l=JSON.parse(localStorage.getItem('sc-config')||'null');if(l&&l.url&&l.key)return l;}catch(_){}
  return null;
 }
 function cfgScreen(){return`<div class="wel"><div style="width:100%;max-width:520px;text-align:left"><h1 style="text-align:center">Connect your database</h1><p style="text-align:center">This copy of Spend Control isn't linked to your Supabase project yet. The easiest fix is to paste the two values into <b>config.js</b> on GitHub. Or paste them here to use this device right away.</p>
- <form id="cfgF" class="card" autocomplete="off"><div class="fld"><label class="lb" for="cu">Project URL</label><input id="cu" placeholder="https://abcd1234.supabase.co" inputmode="url" autocapitalize="off" spellcheck="false" required></div>
+ ${S.cfgMsg?`<div class="warnbox" style="margin-bottom:14px">${esc(S.cfgMsg)}</div>`:''}<form id="cfgF" class="card" autocomplete="off"><div class="fld"><label class="lb" for="cu">Project URL</label><input id="cu" placeholder="https://abcd1234.supabase.co" inputmode="url" autocapitalize="off" spellcheck="false" required></div>
  <div class="fld"><label class="lb" for="ck">Publishable (anon) key</label><input id="ck" placeholder="sb_publishable_… or eyJ…" autocapitalize="off" spellcheck="false" required></div>
  <button class="btn pri" style="width:100%" type="submit">Connect</button><p class="mu xs" style="margin-top:12px">Both values are under Project Settings → API in Supabase. The publishable key is designed to be public; your data stays protected by your login.</p></form></div></div>`;}
 function saveCfg(){
  const url=val('cu').trim().replace(/\/+$/,''),key=val('ck').trim();
- if(!/^https:\/\/[^/]+$/.test(url)||key.length<20){toast('Check the URL (starts with https://) and the key.','w');return;}
+ if(!/^https:\/\/[^/]+$/.test(url)||key.length<20||/abcd1234/.test(url)||/x{8}/.test(key)){toast('Check the URL (starts with https://) and the key.','w');return;}
  try{localStorage.setItem('sc-config',JSON.stringify({url,key}));}catch(_){}
  location.reload();
 }
@@ -1600,11 +1673,13 @@ if('serviceWorker' in navigator&&location.protocol==='https:'){
  navigator.serviceWorker.register('sw.js').then(reg=>{
   reg.addEventListener('updatefound',()=>{const w=reg.installing;if(!w)return;w.addEventListener('statechange',()=>{if(w.state==='installed'&&navigator.serviceWorker.controller)toast('A new version of Spend Control is ready.','',()=>{w.postMessage('skip');},'Update',15000);});});
  }).catch(()=>{});
- let reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(reloaded)return;reloaded=true;location.reload();});
+ const hadCtl=!!navigator.serviceWorker.controller;let reloaded=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(reloaded||!hadCtl)return;reloaded=true;location.reload();});
 }
 (async()=>{
  S.ready=true;route();render();
- const cfg=readCfg();
+ let cfg=readCfg();
+ if(cfg&&/abcd1234/.test(cfg.url)){S.cfgMsg='config.js still has the example address (abcd1234). Replace it with your own Project URL and publishable key from Supabase.';cfg=null;}
+ else if(cfg&&!window.supabase)S.cfgMsg='The file supabase.js did not load. Make sure supabase.js is uploaded next to index.html in your repository, then reload.';
  if(!cfg||!window.supabase){S.needCfg=true;S.tried=true;render();return;}
  try{Cloud.init(cfg.url,cfg.key);}catch(e){S.needCfg=true;render();toast('Could not connect: '+(e&&e.message||e),'b');return;}
  const u=await Cloud.session();
