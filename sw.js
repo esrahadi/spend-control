@@ -1,10 +1,10 @@
 // Spend Control service worker: keeps the app itself available offline.
 // Your data is never cached here; it lives in the app's own storage and your cloud database.
-const VERSION = 'sc-v1';
-const SHELL = ['./', 'index.html', 'config.js', 'manifest.webmanifest', 'lib/supabase.js',
-  'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png',
-  'fonts/inter-latin-400-normal.woff2', 'fonts/inter-latin-500-normal.woff2', 'fonts/inter-latin-600-normal.woff2', 'fonts/inter-latin-700-normal.woff2',
-  'fonts/inter-tight-latin-300-normal.woff2', 'fonts/inter-tight-latin-400-normal.woff2', 'fonts/inter-tight-latin-600-normal.woff2', 'fonts/inter-tight-latin-700-normal.woff2'];
+const VERSION = 'sc-v2';
+const SHELL = ['./', 'index.html', 'config.js', 'manifest.webmanifest', 'supabase.js',
+  'icon-192.png', 'icon-512.png', 'apple-touch-icon.png',
+  'inter-latin-400-normal.woff2', 'inter-latin-500-normal.woff2', 'inter-latin-600-normal.woff2', 'inter-latin-700-normal.woff2',
+  'inter-tight-latin-300-normal.woff2', 'inter-tight-latin-400-normal.woff2', 'inter-tight-latin-600-normal.woff2', 'inter-tight-latin-700-normal.woff2'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL))); });
 self.addEventListener('activate', e => {
   e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k !== VERSION).map(k => caches.delete(k)))).then(() => self.clients.claim()));
