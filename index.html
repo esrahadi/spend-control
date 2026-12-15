@@ -665,10 +665,10 @@ async function removeDemo(){
  await upsert('app/meta',{mode:'live',ua:iso()});
 }
 /* ===== UI helpers, shell, views ===== */
-const IC={home:'M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z',list:'M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01',chart:'M3 21h18M6 17v-5M11 17V6M16 17v-8M21 17v-3',plus:'M12 5v14M5 12h14',grid:'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z',food:'M7 3v8M4 3v5a3 3 0 0 0 6 0V3M7 11v10M17 21V3c-2 1.5-3 4.5-3 8h3',wallet:'M3 7h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM3 7l12-4v4M17 14h.01',q:'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM9.1 9a3 3 0 0 1 5.8 1c0 2-3 2-3 4M12 17h.01',repeat:'M17 2l4 4-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4M21 13v2a3 3 0 0 1-3 3H3',coins:'M12 3c4.4 0 8 1.3 8 3s-3.6 3-8 3-8-1.3-8-3 3.6-3 8-3zM4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6',file:'M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M8 13h8M8 17h5',spark:'M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2z',tag:'M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8zM7.5 7.5h.01',sliders:'M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1M15 4v4M9 10v4M17 16v4',x:'M18 6L6 18M6 6l12 12',left:'M15 18l-6-6 6-6',right:'M9 18l6-6-6-6',down:'M12 3v12M7 10l5 5 5-5M5 21h14',search:'M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM21 21l-4.3-4.3',cash:'M2 6h20v12H2zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6 12h.01M18 12h.01',swap:'M7 7h13l-4-4M17 17H4l4 4',bank:'M3 10h18M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18M12 3l9 5H3z'};
+const IC={home:'M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z',list:'M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01',chart:'M3 21h18M6 17v-5M11 17V6M16 17v-8M21 17v-3',plus:'M12 5v14M5 12h14',grid:'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z',food:'M7 3v8M4 3v5a3 3 0 0 0 6 0V3M7 11v10M17 21V3c-2 1.5-3 4.5-3 8h3',wallet:'M3 7h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM3 7l12-4v4M17 14h.01',q:'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM9.1 9a3 3 0 0 1 5.8 1c0 2-3 2-3 4M12 17h.01',repeat:'M17 2l4 4-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4M21 13v2a3 3 0 0 1-3 3H3',coins:'M12 3c4.4 0 8 1.3 8 3s-3.6 3-8 3-8-1.3-8-3 3.6-3 8-3zM4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6',file:'M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M8 13h8M8 17h5',spark:'M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2z',tag:'M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8zM7.5 7.5h.01',sliders:'M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1M15 4v4M9 10v4M17 16v4',x:'M18 6L6 18M6 6l12 12',left:'M15 18l-6-6 6-6',right:'M9 18l6-6-6-6',down:'M12 3v12M7 10l5 5 5-5M5 21h14',search:'M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM21 21l-4.3-4.3',cash:'M2 6h20v12H2zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6 12h.01M18 12h.01',swap:'M7 7h13l-4-4M17 17H4l4 4',bank:'M3 10h18M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18M12 3l9 5H3z',target:'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM12 18a6 6 0 1 0 0-12 6 6 0 0 0 0 12zM12 14a2 2 0 1 0 0-4 2 2 0 0 0 0 4z'};
 const ic=n=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${IC[n]}"/></svg>`;
-const NAV=[['home','Home','home','Overview'],['activity','Activity','list'],['stats','Analytics','chart'],['food','Food','food'],['budgets','Budgets','wallet','Control'],['check','Do I need this?','q'],['bills','Bills & recurring','repeat'],['money','My money','bank','Money'],['salary','Salary','cash'],['savings','Savings & goals','coins'],['loans','Loans & lending','swap'],['reports','Reports','file'],['coach','Coach','spark'],['cats','Categories','tag','Setup'],['prefs','Preferences','sliders']];
-const TITLES={home:'This month',activity:'Activity',stats:'Analytics',food:'Food spending',budgets:'Budgets',check:'Do I really need this?',bills:'Bills & recurring',money:'My money',salary:'Your salary',loans:'Loans & lending',savings:'Savings & goals',reports:'Reports',coach:'Your coach',cats:'Categories',prefs:'Preferences'};
+const NAV=[['home','Home','home','Overview'],['activity','Activity','list'],['stats','Analytics','chart'],['food','Food','food'],['budgets','Budgets','wallet','Control'],['check','Do I need this?','q'],['bills','Bills & recurring','repeat'],['money','My money','bank','Money'],['salary','Salary','cash'],['savings','Savings & goals','coins'],['loans','Loans & lending','swap'],['plan','Freedom plan','target'],['reports','Reports','file'],['coach','Coach','spark'],['cats','Categories','tag','Setup'],['prefs','Preferences','sliders']];
+const TITLES={home:'This month',activity:'Activity',stats:'Analytics',food:'Food spending',budgets:'Budgets',check:'Do I really need this?',bills:'Bills & recurring',money:'My money',salary:'Your salary',loans:'Loans & lending',plan:'Freedom plan',savings:'Savings & goals',reports:'Reports',coach:'Your coach',cats:'Categories',prefs:'Preferences'};
 let view='home';
 
 function toast(msg,kind,action,label,ms){
@@ -1207,7 +1207,7 @@ V.money=()=>{
 function homeMoney(){
  if(!potsSet())return`<div class="card" style="margin-bottom:16px"><div class="ch"><h2>My money</h2><a href="#money">Set up</a></div><p class="mu sm">Enter how much spending money and savings you have, and they'll stay up to date as you record things.</p></div>`;
  const B=balances();
- return`<div class="card" style="margin-bottom:16px"><div class="ch"><h2>My money</h2><a href="#money">Details</a></div><div class="kp" style="grid-template-columns:repeat(2,minmax(0,1fr))">${kpi('Spending money',`<span class="${B.spend.bal<0?'tl l4':''}">${nf(B.spend.bal)}</span>`,'what you spend from')}${kpi('Savings',nf(B.save.bal),'kept on the side')}</div><div class="row" style="margin-top:12px"><button class="btn sm" type="button" data-act="mvIn">Move to savings</button><button class="btn sm ghost" type="button" data-act="mvOut">Take from savings</button></div></div>`;
+ return`<div class="card" style="margin-bottom:16px"><div class="ch"><h2>My money</h2><a href="#money">Details</a></div><div class="kp" style="grid-template-columns:repeat(2,minmax(0,1fr))">${kpi('Spending money',`<span class="${B.spend.bal<0?'tl l4':''}">${nf(B.spend.bal)}</span>`,'what you spend from')}${kpi('Savings',nf(B.save.bal),'kept on the side')}</div>${(()=>{const X=planData();return X.hasData&&X.normal?`<p class="mu sm" style="margin-top:10px">That covers about <b style="color:var(--ink)">${((B.spend.bal+B.save.bal)/X.normal).toFixed(1)} months</b> of your normal spending. <a href="#plan">Freedom plan</a></p>`:'';})()}<div class="row" style="margin-top:12px"><button class="btn sm" type="button" data-act="mvIn">Move to savings</button><button class="btn sm ghost" type="button" data-act="mvOut">Take from savings</button></div></div>`;
 }
 function moveForm(dir){
  const B=potsSet()?balances():null,from=dir==='in'?'spend':'save',to=dir==='in'?'save':'spend';
@@ -1231,6 +1231,76 @@ const MONEY_ACTS={
  mvIn:()=>moveForm('in'),mvOut:()=>moveForm('out'),potEdit:()=>potForm(),
  mvDel:async a=>{if(!await ask('Delete this transfer?','Both balances will be recalculated without it.','Delete',1))return;await cfgSet('acct',{moves:{[a.dataset.id]:{x:1}}});toast('Transfer deleted');},
  srcPick:a=>{ctx.f.a=a.dataset.k==='save'?'save':'';$$('#xsrc .chip').forEach(b=>{const on=b===a;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);});updImpact();}
+};
+/* freedom plan: monthly cost of living, runway and how much to save before leaving the job */
+function monthStat(ym){
+ const L=exIn(ym+'-01',ym+'-'+pad(dimYm(ym))),total=sumM(L),wants=sumM(L.filter(isWant)),cats={},wsub={};
+ for(const e of L){cats[e.c]=(cats[e.c]||0)+e.m;if(isWant(e)){const k=e.c+'.'+e.s;wsub[k]=(wsub[k]||0)+e.m;}}
+ const inc=D.inc.filter(i=>i.ym===ym);
+ return{ym,total,wants,needs:total-wants,cats,wsub,inc:sumM(inc),hasInc:inc.length>0};
+}
+function planData(){
+ const P=D.P,cur=ymOf(D.T),hist=[];for(let i=1;i<=6;i++){const ym=ymAdd(cur,-i);if(mon(ym).n>0)hist.push(monthStat(ym));}
+ let use=hist.slice(0,3),est=false;
+ if(!use.length&&mon(cur).n>0){const s=monthStat(cur),pr=project(cur),f=s.total?pr.proj/s.total:1;est=true;
+  use=[{...s,total:Math.round(s.total*f),wants:Math.round(s.wants*f),needs:Math.round(s.needs*f),cats:Object.fromEntries(Object.entries(s.cats).map(([k,v])=>[k,Math.round(v*f)])),wsub:Object.fromEntries(Object.entries(s.wsub).map(([k,v])=>[k,Math.round(v*f)]))}];}
+ const n=use.length||1,avg=k=>Math.round(use.reduce((s,m)=>s+m[k],0)/n);
+ const cats={},wsub={};for(const m of use){for(const[k,v] of Object.entries(m.cats))cats[k]=(cats[k]||0)+v/n;for(const[k,v] of Object.entries(m.wsub))wsub[k]=(wsub[k]||0)+v/n;}
+ const normal=avg('total'),lean=avg('needs'),wants=avg('wants');
+ const incM=use.filter(m=>m.hasInc),kept=incM.length?Math.round(incM.reduce((s,m)=>s+m.inc-m.total,0)/incM.length):(+P.income?+P.income-normal:null);
+ const B=potsSet()?balances():null,cash=B?B.spend.bal+B.save.bal:null,saved=B?B.save.bal:null;
+ const quit=+P.planQuit||6,cush=+P.planCushion||6,basis=P.planBasis==='lean'?'lean':'normal',cost=basis==='lean'?lean:normal;
+ const target=cost*cush,have=cash===null?0:Math.max(0,cash),gap=Math.max(0,target-have),perMonth=Math.ceil(gap/quit);
+ const loanM=loansList().map(([id,r])=>loanStats(id,r)).filter(x=>x.rem>0).reduce((s,x)=>s+x.m,0);
+ const trend=hist.length>=2?chg(hist[0].total,Math.round(hist.slice(1,4).reduce((s,m)=>s+m.total,0)/Math.min(3,hist.length-1))):null;
+ const cuts=Object.entries(wsub).map(([k,v])=>{const[c,s]=k.split('.');return{c,s,name:sName(c,s),cat:cName(c),m:Math.round(v),save:Math.round(v/2)};}).sort((a,b)=>b.m-a.m).slice(0,6);
+ return{use,hist,est,n:use.length,normal,lean,wants,cats,kept,cash,saved,quit,cush,basis,cost,target,have,gap,perMonth,loanM,trend,cuts,hasData:use.length>0};
+}
+const mo=x=>x===1?'1 month':x===12?'1 year':x+' months';
+const moA=x=>x+'-month';
+V.plan=()=>{
+ const X=planData(),P=D.P;
+ if(!X.hasData)return`<section class="hero" style="grid-template-columns:minmax(0,1fr)"><div><p class="mu">Freedom plan</p><h2 style="font:300 clamp(28px,5vw,44px)/1.1 var(--fd);margin:8px 0 10px">Record a few weeks of spending first</h2><p class="meta">This page works out your real monthly cost of living from what you record, then tells you how much you need saved to leave your job. Add your expenses for a few weeks — ideally a full month — and come back.</p></div></section>`;
+ const runN=X.cash!==null&&X.normal?X.cash/X.normal:null,runL=X.cash!==null&&X.lean?X.cash/X.lean:null;
+ const sel=(k,opts,v)=>`<select data-ch="pref" data-k="${k}" data-t="${k==='planBasis'?'str':'int'}" aria-label="${k}">${opts.map(([a,b])=>`<option value="${a}"${String(v)===String(a)?' selected':''}>${b}</option>`).join('')}</select>`;
+ const onTrack=X.kept!==null?X.kept>=X.perMonth:null;
+ const rows=[3,6,12].map(c=>{const need=X.cost*c,still=Math.max(0,need-X.have);return[`${mo(c)}`,nf(need),X.cash===null?'—':still?nf(still):'<span class="tl l0">Covered</span>',...[3,6,12].map(q=>still?nf(Math.ceil(still/q)):'—')];});
+ let acc=0;const cutRows=X.cuts.map(c=>{acc+=c.save;return{...c,acc};});
+ const adv=[];
+ adv.push(`Over the last ${X.est?'few weeks (projected to a full month)':mo(X.n)} you spent about ${nf(X.normal)} a month: ${nf(X.lean)} on needs and ${nf(X.wants)} on wants.`);
+ if(runN!==null)adv.push(`If your salary stopped today, your money (${nf(X.cash)}) would last about ${runN.toFixed(1)} months at your normal spending, or ${runL.toFixed(1)} months if you cut back to needs only.`);
+ else adv.push('Set your spending money and savings balances on the My money page to see how long your money would last.');
+ if(X.gap>0)adv.push(`To leave in ${mo(X.quit)} with a ${moA(X.cush)} cushion (${nf(X.target)}), you'd need to save about ${nf(X.perMonth)} every month from now.${X.kept!==null?` Lately you've been keeping about ${nf(X.kept)} a month${onTrack?' — enough for this plan.':`, so you're ${nf(X.perMonth-X.kept)} a month short.`}`:''}`);
+ else if(X.cash!==null)adv.push(`You already have the ${moA(X.cush)} cushion for this plan (${nf(X.target)}).`);
+ if(X.cuts.length)adv.push(`Your biggest “want” costs are ${X.cuts.slice(0,3).map(c=>`${c.name.toLowerCase()} (${nf(c.m)}/month)`).join(', ')}. Halving just these would free up about ${nf(X.cuts.slice(0,3).reduce((s,c)=>s+c.save,0))} a month.`);
+ if(X.trend!==null&&Math.abs(X.trend)>=10)adv.push(`Your spending last month was ${Math.abs(X.trend)}% ${X.trend>0?'higher':'lower'} than the months before it.`);
+ if(X.loanM)adv.push(`Your loan payments (${nf(X.loanM)} a month) keep going after you leave your job, and they're included in your monthly cost.`);
+ adv.push(`Without a salary, trading would need to bring in about ${nf(X.cost)} a month — roughly ${nf(X.cost/21)} per trading day — just to cover your ${X.basis==='lean'?'needs':'spending'}, before any losing months, fees or data costs.`);
+ return`<section class="hero"><div><p class="mu">To leave your 9–5 in ${mo(X.quit)} with a ${moA(X.cush)} cushion</p><div class="big"><small>${esc(P.cur)}</small>${nf(X.target)}</div>
+ <p class="meta">${X.cash!==null?`You have ${nf(X.cash)} (spending money + savings).`:'Set your balances on <a href="#money">My money</a> to compare.'}${X.gap?` Still to save: <b>${nf(X.gap)}</b> — about <b>${nf(X.perMonth)}</b> a month.`:X.cash!==null?' <b class="tl l0">You have enough for this cushion.</b>':''}</p>
+ ${X.cash!==null&&X.target?`<div style="margin-top:12px">${prog({p:Math.min(100,pct(X.have,X.target)),lvl:X.gap?1:0},1)}</div>`:''}
+ <div class="form-grid" style="margin-top:16px"><div><label class="lb">Leave my job in</label>${sel('planQuit',[[3,'3 months'],[6,'6 months'],[12,'1 year']],X.quit)}</div><div><label class="lb">Cushion to have saved</label>${sel('planCushion',[[3,'3 months of costs'],[6,'6 months of costs'],[12,'12 months of costs']],X.cush)}</div><div><label class="lb">Based on</label>${sel('planBasis',[['normal','My normal month'],['lean','A lean month (needs only)']],X.basis)}</div></div></div>
+ <div class="kp">${kpi('Normal month',nf(X.normal),X.est?'projected from this month':`average of ${mo(X.n)}`)}${kpi('Lean month',nf(X.lean),'needs only')}${kpi('Your runway now',runN!==null?runN.toFixed(1)+' months':'—',runL!==null?`${runL.toFixed(1)} months on needs only`:'set balances in My money')}${kpi('Saving per month',X.kept!==null?`<span class="${onTrack===false?'tl l3':onTrack?'tl l0':''}">${nf(X.kept)}</span>`:'—',X.kept!==null?`plan needs ${nf(X.perMonth)}`:'record your salary')}</div></section>
+ <div class="card" style="margin-bottom:16px"><div class="ch"><h2>What your numbers say</h2></div><div class="ins">${adv.map((t,i)=>`<div class="in ${i===adv.length-1?'warn':'info'}"><i></i><span>${esc(t)}</span></div>`).join('')}</div></div>
+ <div class="grid g2">
+ <div class="card"><div class="ch"><h2>How much to save</h2></div>${tbl([H('Living costs for'),H('Amount needed',1),H('Still to save',1),H('Per month for 3 mo',1),H('6 mo',1),H('1 year',1)],rows)}<p class="mu xs" style="margin-top:10px">Based on your ${X.basis==='lean'?'lean (needs-only)':'normal'} month of ${nf(X.cost)}${X.cash!==null?`, compared with the ${nf(X.cash)} you have now`:''}. Many people planning to live on less predictable income aim for 6–12 months of costs.</p></div>
+ <div class="card"><div class="ch"><h2>Your monthly cost of living</h2></div>${hbars(Object.entries(X.cats).map(([k,v])=>({name:cName(k),v:Math.round(v),col:cCol(k),sub:'/month'})).sort((a,b)=>b.v-a.v))}<p class="mu xs" style="margin-top:10px">${X.est?'Projected from this month so far — it gets more accurate after a full month.':`Average of ${X.use.map(m=>monL(m.ym)).join(', ')}.`}</p></div>
+ <div class="card"><div class="ch"><h2>Where to find the money</h2></div>${cutRows.length?`<table><thead><tr><th>Want</th><th class="r">Per month</th><th class="r">Halve it</th><th class="r">Running total</th></tr></thead><tbody>${cutRows.map(c=>`<tr><td>${esc(c.name)}<br><span class="mu xs">${esc(c.cat)}</span></td><td class="r">${nf(c.m)}</td><td class="r">+${nf(c.save)}</td><td class="r">${nf(c.acc)}</td></tr>`).join('')}</tbody></table>${X.gap?`<p class="mu xs" style="margin-top:10px">${acc>=X.perMonth-(X.kept||0)?'Halving these would cover the monthly shortfall for this plan.':'Halving all of these still leaves a gap — you may need a longer timeline or a smaller cushion.'}</p>`:''}`:'<p class="mu sm">No “want” spending recorded yet.</p>'}</div>
+ <div class="card"><div class="ch"><h2>Monthly spending history</h2></div>${trend(12,m=>mon(m).all,{h:140})}<p class="mu xs">Every month you record makes your averages more accurate.</p></div>
+ </div>
+ <div class="card" style="margin-top:16px"><div class="ch"><h2>Get advice from Claude</h2></div><p class="mu sm" style="margin-bottom:12px">Copy your plan numbers (not your notes) and paste them into a chat with Claude for a personal review of your savings plan and the risks of relying on trading income.</p><button class="btn pri" type="button" data-act="planCopy">${ic('spark')}Copy my plan for Claude</button><div id="planOut"></div>
+ <p class="mu xs" style="margin-top:12px">These figures are calculations from your own records, not financial advice. Trading income can swing a lot from month to month, so it's common to keep living money and trading capital separate.</p></div>`;
+};
+const PLAN_ACTS={
+ planCopy:async()=>{
+  const X=planData(),data={currency:D.P.cur,monthsUsed:X.use.map(m=>ymLabel(m.ym)),projectedFromPartialMonth:X.est,normalMonthlySpending:nf(X.normal),leanMonthlyNeedsOnly:nf(X.lean),monthlyWants:nf(X.wants),monthlyLoanPayments:nf(X.loanM),
+   categoriesPerMonth:Object.entries(X.cats).sort((a,b)=>b[1]-a[1]).map(([k,v])=>({category:cName(k),perMonth:nf(Math.round(v))})),biggestWants:X.cuts.map(c=>({item:c.name,perMonth:nf(c.m)})),
+   cashNow:X.cash===null?null:nf(X.cash),savingsNow:X.saved===null?null:nf(X.saved),averageKeptPerMonth:X.kept===null?null:nf(X.kept),monthlySalary:+D.P.income?nf(+D.P.income):null,
+   plan:{leaveJobIn:mo(X.quit),cushion:mo(X.cush),basedOn:X.basis,targetAmount:nf(X.target),stillToSave:nf(X.gap),neededPerMonth:nf(X.perMonth)}};
+  const txt=`${AI_RULES()}\n\nDATA:\n${JSON.stringify(data,null,1)}\n\nI'm thinking about leaving my salaried 9-to-5 job to rely on day trading. Using only these numbers: how realistic is my plan, how much should I save and by when, which spending should I cut first, and what risks should I prepare for? Give concrete monthly targets.`;
+  try{await navigator.clipboard.writeText(txt);toast('Copied. Open the Claude app, paste it into a new chat and send.');}
+  catch(_){const o=$('#planOut');if(o){o.innerHTML='<p class="mu xs" style="margin:12px 0 6px">Select all of the text below and copy it:</p><textarea readonly style="min-height:180px;font-size:13px"></textarea>';const t=$('textarea',o);t.value=txt;t.focus();t.select();}}
+ }
 };
 /* reports */
 function rep(ym){
@@ -1672,7 +1742,7 @@ const A={
  backup:()=>saveFile(`Spend Control backup ${D.T}.json`,JSON.stringify({app:'spend-control',v:1,exportedAt:iso(),space:S.mode,cfg:S.cfg,months:S.months},null,1)),
  inst:async a=>{try{const r=await (a.dataset.open?S.desk.install.open():S.desk.install.request());if(r==='installed'||r==='opened')toast(r==='opened'?'Opened the app.':'Installing — Claude will confirm.');renderInstall();}catch(e){toast('Could not install: '+(e&&e.message||'unknown error'),'b');}}
 };
-Object.assign(A,LOAN_ACTS,MONEY_ACTS);
+Object.assign(A,LOAN_ACTS,MONEY_ACTS,PLAN_ACTS);
 const CH={
  actPer:el=>{S.ui.act.per=el.value;S.ui.actLim=250;renderAct();},actCat:el=>{S.ui.act.cat=el.value;renderAct();},actPay:el=>{S.ui.act.pay=el.value;renderAct();},
  stA:el=>{if(el.value){S.ui.st.a=el.value;render();}},stB:el=>{if(el.value){S.ui.st.b=el.value;render();}},
