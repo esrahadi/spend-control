@@ -114,7 +114,7 @@ main{padding:22px 32px 56px}#tabs{display:none}#top .mob{display:none}#top h1{fo
 .ins{display:grid;gap:10px}.in{display:flex;gap:12px;align-items:flex-start;padding:14px;border-radius:14px;background:var(--p2);font-size:15px}.in i{flex:none;width:10px;height:10px;border-radius:50%;margin-top:7px;background:var(--lv,var(--du))}.in.good{--lv:var(--ok)}.in.warn{--lv:var(--wa)}.in.bad{--lv:var(--bad)}.in.info{--lv:var(--du)}
 table{width:100%;border-collapse:collapse;font-size:15px}th{text-align:left;font-size:13px;color:var(--mu);font-weight:600;padding:8px 8px;border-bottom:1px solid var(--ln)}td{padding:10px 8px;border-bottom:1px solid var(--p3)}th.r,td.r{text-align:right}.scroll{overflow-x:auto}
 @media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--p3)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mu);font-size:13px}.stack td:empty{display:none}}
-.bud{display:grid;gap:8px;padding:14px 0;border-bottom:1px solid var(--p3)}.bud:last-child{border:0}.bud-t{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.bud-t .nm{flex:1;font-weight:600;display:flex;align-items:center;gap:8px}.bud-t .nm i{width:10px;height:10px;border-radius:3px}.bud-in{width:130px;flex:none}.bud-in input{min-height:40px;text-align:right}.bud-s{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--mu);flex-wrap:wrap}.bud .subs{padding-left:18px;border-left:2px solid var(--p3);margin-top:4px}
+.bud{display:grid;gap:8px;padding:14px 0;border-bottom:1px solid var(--p3)}.bud:last-child{border:0}.bud-t{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.bud-t .nm{flex:1;font-weight:600;display:flex;align-items:center;gap:8px}.bud-t .nm i{width:10px;height:10px;border-radius:3px}.bud-in{width:130px;flex:none}.bud-in input{min-height:40px;text-align:right}.bud-s{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--mu);flex-wrap:wrap}.bud .subs{padding-left:18px;border-left:2px solid var(--p3);margin-top:4px}@media(max-width:600px){.bud-t .nm{flex:1 1 100%}.bud-t .amt{flex:1}}
 .form-grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
 .verdict{border-radius:20px;padding:20px;background:var(--p2)}.verdict h3{font:600 26px/1.15 var(--fd);margin:0 0 6px;color:var(--lv)}
 .more{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.more a{display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px 6px;border-radius:16px;background:var(--p2);text-decoration:none;color:var(--ink);font-size:14px;text-align:center;font-weight:500}.more a svg{width:24px;height:24px;color:var(--ro)}
@@ -287,7 +287,22 @@ function per(kind,off,ca,cb){
 /* ---------- budgets ---------- */
 const LV=['On track','Normal progress','Warning','Strong warning','Budget exceeded'];
 function bst(spent,lim){if(!lim||lim<=0)return null;const p=spent/lim*100;return{p,lvl:p>=100?4:p>=90?3:p>=75?2:p>=50?1:0,left:lim-spent};}
-const bget=k=>+D.bud[k]||0;
+const subsBudgeted=c=>Object.entries(D.bud).some(([k,v])=>k.startsWith('s:'+c+'.')&&+v>0);
+const bget=k=>{if(k.startsWith('c:')&&subsBudgeted(k.slice(2))){const pre='s:'+k.slice(2)+'.';return Object.entries(D.bud).reduce((s,[kk,v])=>s+(kk.startsWith(pre)?(+v||0):0),0);}return +D.bud[k]||0;};
+const FIXED=new Set(['bills','loans']);
+function usual(){
+ if(D._u)return D._u;
+ const T=D.T,all=D.all,u={days:0,start:T,est:true,tot:0,needs:0,wants:0,cat:{},sub:{},wsub:{}};
+ if(!all.length)return D._u=u;
+ const first=all[all.length-1].t.slice(0,10),lo=addD(T,-89),start=first>lo?first:lo,days=Math.max(1,diffD(start,T)+1);
+ Object.assign(u,{days,start,est:days<28});
+ const add=(c,k,v,w)=>{u.tot+=v;u.cat[c]=(u.cat[c]||0)+v;u.sub[k]=(u.sub[k]||0)+v;if(w){u.wants+=v;u.wsub[k]=(u.wsub[k]||0)+v;}else u.needs+=v;};
+ const fix={};
+ for(const e of exIn(start,T)){const k=e.c+'.'+e.s;if(e.r||FIXED.has(e.c)){const f=fix[k]||(fix[k]={m:0,ms:new Set(),w:isWant(e),c:e.c});f.m+=e.m;f.ms.add(ymOf(e.t));}else add(e.c,k,e.m/days*30.44,isWant(e));}
+ for(const[k,f] of Object.entries(fix))add(f.c,k,f.m/Math.max(1,f.ms.size),f.w);
+ const r=o=>{for(const k in o)o[k]=Math.round(o[k]);};r(u.cat);r(u.sub);r(u.wsub);u.tot=Math.round(u.tot);u.needs=Math.round(u.needs);u.wants=Math.round(u.wants);
+ return D._u=u;
+}
 function budgetLines(ym){
  const M=mon(ym),out=[];
  if(bget('all'))out.push({k:'all',name:'Overall monthly limit',spent:M.all,lim:bget('all')});
@@ -909,28 +924,30 @@ V.food=()=>{
 };
 /* budgets */
 const incRow=i=>`<button type="button" class="txr" data-act="incEdit" data-id="${esc(i.id)}"><span class="dot" style="background:var(--ok)">+</span><span class="mid"><b>${esc(i.d)}</b><span>${dayL(i.t)} · tap to edit</span></span><span class="amt">${nf(i.m)}</span></button>`;
-function suggest(key){
- const cur=ymOf(D.T),ms=[1,2,3].map(i=>ymAdd(cur,-i)).filter(ym=>mon(ym).n>0);if(!ms.length)return 0;
- const f=ym=>{const M=mon(ym);if(key==='all')return M.all;if(key.startsWith('c:'))return M.c[key.slice(2)]||0;return M.s[key.slice(2)]||0;};
- return Math.round(ms.reduce((s,ym)=>s+f(ym),0)/ms.length);
-}
+const usualOf=k=>{const u=usual();if(u.days<7)return 0;return Math.round(k==='all'?u.tot:k.startsWith('c:')?(u.cat[k.slice(2)]||0):(u.sub[k.slice(2)]||0));};
 function budRow(k,name,col,spent,isSub){
- const lim=bget(k),st=bst(spent,lim),sg=suggest(k);
- return`<div class="bud"><div class="bud-t"><span class="nm">${col?`<i style="background:${okCol(col)}"></i>`:''}${esc(name)}</span><span class="amt sm">${nf(spent)}${lim?' / '+nf(lim):''}</span><span class="bud-in"><input data-ch="bud" data-k="${esc(k)}" inputmode="decimal" autocomplete="off" placeholder="${sg?'avg '+nf(sg):'No budget'}" value="${inputAmt(lim)}" aria-label="${esc(name)} monthly budget"></span></div>
- ${st?prog(st):''}<div class="bud-s">${st?lvlLabel(st)+`<span>${st.left>=0?nf(st.left)+' left':nf(-st.left)+' over'}</span>`:`<span>${isSub?'':'No budget set'}</span>`}${sg?`<span>3-month average ${nf(sg)}</span>`:''}</div></div>`;
+ const lim=bget(k),st=bst(spent,lim),us=usualOf(k),u=usual(),auto=k.startsWith('c:')&&subsBudgeted(k.slice(2));
+ const cu=esc(D.P.cur),vs=lim&&us?(lim<us?`Target is ${nf(us-lim)} ${cu} below your usual (${Math.round(pct(us-lim,us))}%)`:lim>us?`Target is ${nf(lim-us)} ${cu} above your usual (${Math.round(pct(lim-us,us))}%)`:'Target = your usual'):'';
+ return`<div class="bud"><div class="bud-t"><span class="nm">${col?`<i style="background:${okCol(col)}"></i>`:''}${esc(name)}</span><span class="amt sm">${nf(spent)}${lim?' / '+nf(lim):''}</span><span class="bud-in">${auto?`<input value="${inputAmt(lim)}" disabled aria-label="${esc(name)} budget, total of its subcategories">`:`<input data-ch="bud" data-k="${esc(k)}" inputmode="decimal" autocomplete="off" placeholder="${us?'usual '+nf(us):'Target'}" value="${inputAmt(+D.bud[k]||0)}" aria-label="${esc(name)} monthly target">`}</span></div>
+ ${st?prog(st):''}<div class="bud-s">${st?`<span class="tl xs l${st.lvl}">${LV[st.lvl]} · ${nf(spent)} ${cu} used (${Math.round(st.p)}%)</span><span>${st.left>=0?nf(st.left)+' '+cu+' left':nf(-st.left)+' '+cu+' over'}</span>`:`<span>${isSub?'':'No target set'}</span>`}</div>
+ ${us||auto?`<div class="bud-s">${us?`<span>You usually spend <b style="color:var(--ink)">~${nf(us)} ${cu}</b> a month${u.est?' (estimate)':''}</span>`:''}${vs?`<span>${vs}</span>`:''}${auto?'<span>Total of your subcategory targets</span>':''}</div>`:''}</div>`;
 }
 V.budgets=()=>{
- const off=S.ui.budOff||0,ym=ymAdd(ymOf(D.T),off),M=mon(ym),lim=bget('all'),st=bst(M.all,lim),pr=project(ym),cur=off===0;
- const missing=catsSorted().filter(([c])=>!bget('c:'+c)&&suggest('c:'+c)).length+(!lim&&suggest('all')?1:0);
+ const off=S.ui.budOff||0,ym=ymAdd(ymOf(D.T),off),M=mon(ym),lim=bget('all'),st=bst(M.all,lim),pr=project(ym),cur=off===0,u=usual(),ok=u.days>=7;
+ const catSum=catsSorted().reduce((s,[c])=>s+bget('c:'+c),0);
+ const empty=catsSorted().filter(([c])=>!bget('c:'+c)&&usualOf('c:'+c)).length+(!+D.bud.all&&usualOf('all')?1:0);
  return`<div class="pnav"><button class="ib" type="button" data-act="budOff" data-d="-1" aria-label="Previous month">${ic('left')}</button><strong>${ymLabel(ym)}</strong><button class="ib" type="button" data-act="budOff" data-d="1" aria-label="Next month"${off>=0?' disabled':''}>${ic('right')}</button></div>
- <section class="hero"><div><p class="mu">${ymLabel(ym)} · spent against your overall limit</p><div class="big"><small>${esc(D.P.cur)}</small>${nf(M.all)}</div>${st?prog(st,1):''}<p class="meta">${lim?`spent of <b>${nf(lim)}</b> · ${lvlLabel(st)} · <b>${st.left>=0?nf(st.left)+' left':nf(-st.left)+' over'}</b>${cur&&pr.proj?` · on pace for ${nf(pr.proj)}`:''}`:'No overall limit yet.'}</p></div>
- <div><label class="lb" for="blim">Monthly limit for all spending (${esc(D.P.cur)})</label><input id="blim" data-ch="bud" data-k="all" inputmode="decimal" placeholder="${suggest('all')?'3-month average '+nf(suggest('all')):'e.g. 650.000'}" value="${inputAmt(lim)}" style="font-size:20px;min-height:52px">
- <p class="mu xs" style="margin-top:8px">Changes save when you leave the field. Leave a field empty to remove that budget.</p>
- ${missing?`<button class="btn ghost sm" type="button" data-act="budSuggest" style="margin-top:10px">Fill ${missing} empty budget${missing>1?'s':''} with my 3-month averages</button>`:''}</div></section>
+ <section class="hero"><div><p class="mu">${ymLabel(ym)} · spent against your overall limit</p><div class="big"><small>${esc(D.P.cur)}</small>${nf(M.all)}</div>${st?prog(st,1):''}<p class="meta">${lim?`spent of <b>${nf(lim)}</b> · ${lvlLabel(st)} · <b>${st.left>=0?nf(st.left)+' left':nf(-st.left)+' over'}</b>${cur&&pr.proj?` · on pace for ${nf(pr.proj)}`:''}`:'No overall limit yet.'}</p>
+ <div class="ins" style="margin-top:14px"><div class="in info"><i></i><span>${ok?`From your records${u.est?` (${u.days} days so far — this gets more accurate the longer you record)`:` (last ${u.days} days)`}, you usually spend about <b>${nf(usualOf('all'))} ${esc(D.P.cur)}</b> a month. Your usual amount is shown under every category below — set a target you want to reach.`:`Keep recording your expenses. After 7 days, this page fills in how much you usually spend in each category and subcategory, so you can set targets to bring it down. ${u.days?`(${u.days} day${u.days===1?'':'s'} so far)`:''}`}</span></div></div></div>
+ <div><label class="lb" for="blim">Monthly limit for all spending (${esc(D.P.cur)})</label><input id="blim" data-ch="bud" data-k="all" inputmode="decimal" placeholder="${usualOf('all')?'usual '+nf(usualOf('all')):'e.g. 650.000'}" value="${inputAmt(+D.bud.all||0)}" style="font-size:20px;min-height:52px">
+ <p class="mu xs" style="margin-top:8px">${catSum?`Your category targets add up to ${nf(catSum)} ${esc(D.P.cur)}. `:''}Changes save when you leave the field. Leave a field empty to remove that target.</p>
+ ${catSum&&catSum!==+D.bud.all?`<button class="btn ghost sm" type="button" data-act="budAll" data-v="${catSum}" style="margin-top:8px">Use ${nf(catSum)} as my overall limit</button>`:''}
+ ${ok&&empty?`<div style="margin-top:12px"><button class="btn sm" type="button" data-act="budFill" data-mode="same">Fill ${empty} empty target${empty>1?'s':''} with my usual spending</button>
+ <p class="lb" style="margin:14px 0 6px">Or aim lower than your usual in every empty target, by:</p><div class="row" style="gap:8px;flex-wrap:nowrap"><input id="aimV" inputmode="decimal" value="${esc(S.ui.aimV||'10')}" style="width:110px" aria-label="Reduce by"><select id="aimU" style="width:auto" aria-label="Reduce by percent or amount"><option value="pct"${S.ui.aimU!=='amt'?' selected':''}>%</option><option value="amt"${S.ui.aimU==='amt'?' selected':''}>${esc(D.P.cur)}</option></select><button class="btn sm pri" type="button" data-act="budFill" data-mode="aim">Apply</button></div></div>`:''}</div></section>
  <div class="row" style="margin:0 0 14px;gap:8px">${[1,2,3,4].map(l=>`<span class="tag l${l}" style="color:var(--lv)">${[50,75,90,100][l-1]}%: ${LV[l]}</span>`).join('')}</div>
- <div class="card">${catsSorted().map(([c,v])=>{const subsSet=subsSorted(c).filter(([s])=>bget('s:'+c+'.'+s)).length,open=S.ui.openCat[c];
-  return budRow('c:'+c,v.n,v.col,M.c[c]||0)+`<div style="padding:0 0 10px"><button class="btn sm ghost" type="button" data-act="budOpen" data-k="${esc(c)}">${open?'Hide':'Show'} subcategory budgets${subsSet?` (${subsSet} set)`:''}</button>${open?`<div class="subs">${subsSorted(c).map(([s,sv])=>budRow('s:'+c+'.'+s,sv.n,'',M.s[c+'.'+s]||0,1)).join('')}</div>`:''}</div>`;}).join('')}</div>
- <p class="mu xs" style="margin-top:12px">You'll get a warning in the app at 50%, 75%, 90% and 100% of any budget — when you save an expense, and on your home screen.</p>`;
+ <div class="card">${catsSorted().map(([c,v])=>{const subsSet=subsSorted(c).filter(([s])=>+D.bud['s:'+c+'.'+s]>0).length,open=S.ui.openCat[c];
+  return budRow('c:'+c,v.n,v.col,M.c[c]||0)+`<div style="padding:0 0 10px"><button class="btn sm ghost" type="button" data-act="budOpen" data-k="${esc(c)}">${open?'Hide':'Show'} subcategories${subsSet?` (${subsSet} with targets)`:''}</button>${open?`<div class="subs">${subsSorted(c).map(([s,sv])=>budRow('s:'+c+'.'+s,sv.n,'',M.s[c+'.'+s]||0,1)).join('')}<p class="mu xs" style="padding:8px 0">When you give subcategories a target, ${esc(v.n)}'s target becomes their total automatically.</p></div>`:''}</div>`;}).join('')}</div>
+ <p class="mu xs" style="margin-top:12px">You'll get a warning in the app at 50%, 75%, 90% and 100% of any target — when you save an expense, and on your home screen.</p>`;
 };
 
 /* do I really need this */
@@ -1245,8 +1262,9 @@ function planData(){
  if(!use.length&&mon(cur).n>0){const s=monthStat(cur),pr=project(cur),f=s.total?pr.proj/s.total:1;est=true;
   use=[{...s,total:Math.round(s.total*f),wants:Math.round(s.wants*f),needs:Math.round(s.needs*f),cats:Object.fromEntries(Object.entries(s.cats).map(([k,v])=>[k,Math.round(v*f)])),wsub:Object.fromEntries(Object.entries(s.wsub).map(([k,v])=>[k,Math.round(v*f)]))}];}
  const n=use.length||1,avg=k=>Math.round(use.reduce((s,m)=>s+m[k],0)/n);
- const cats={},wsub={};for(const m of use){for(const[k,v] of Object.entries(m.cats))cats[k]=(cats[k]||0)+v/n;for(const[k,v] of Object.entries(m.wsub))wsub[k]=(wsub[k]||0)+v/n;}
- const normal=avg('total'),lean=avg('needs'),wants=avg('wants');
+ let cats={},wsub={};for(const m of use){for(const[k,v] of Object.entries(m.cats))cats[k]=(cats[k]||0)+v/n;for(const[k,v] of Object.entries(m.wsub))wsub[k]=(wsub[k]||0)+v/n;}
+ let normal=avg('total'),lean=avg('needs'),wants=avg('wants');
+ const U=usual();if(U.days>=7){normal=U.tot;lean=U.needs;wants=U.wants;cats={...U.cat};wsub={...U.wsub};est=U.est;}
  const incM=use.filter(m=>m.hasInc),kept=incM.length?Math.round(incM.reduce((s,m)=>s+m.inc-m.total,0)/incM.length):(+P.income?+P.income-normal:null);
  const B=potsSet()?balances():null,cash=B?B.spend.bal+B.save.bal:null,saved=B?B.save.bal:null;
  const quit=+P.planQuit||6,cush=+P.planCushion||6,basis=P.planBasis==='lean'?'lean':'normal',cost=basis==='lean'?lean:normal;
@@ -1254,7 +1272,7 @@ function planData(){
  const loanM=loansList().map(([id,r])=>loanStats(id,r)).filter(x=>x.rem>0).reduce((s,x)=>s+x.m,0);
  const trend=hist.length>=2?chg(hist[0].total,Math.round(hist.slice(1,4).reduce((s,m)=>s+m.total,0)/Math.min(3,hist.length-1))):null;
  const cuts=Object.entries(wsub).map(([k,v])=>{const[c,s]=k.split('.');return{c,s,name:sName(c,s),cat:cName(c),m:Math.round(v),save:Math.round(v/2)};}).sort((a,b)=>b.m-a.m).slice(0,6);
- return{use,hist,est,n:use.length,normal,lean,wants,cats,kept,cash,saved,quit,cush,basis,cost,target,have,gap,perMonth,loanM,trend,cuts,hasData:use.length>0};
+ return{U,use,hist,est,n:use.length,normal,lean,wants,cats,kept,cash,saved,quit,cush,basis,cost,target,have,gap,perMonth,loanM,trend,cuts,hasData:U.days>=7||use.length>0};
 }
 const mo=x=>x===1?'1 month':x===12?'1 year':x+' months';
 const moA=x=>x+'-month';
@@ -1267,7 +1285,7 @@ V.plan=()=>{
  const rows=[3,6,12].map(c=>{const need=X.cost*c,still=Math.max(0,need-X.have);return[`${mo(c)}`,nf(need),X.cash===null?'—':still?nf(still):'<span class="tl l0">Covered</span>',...[3,6,12].map(q=>still?nf(Math.ceil(still/q)):'—')];});
  let acc=0;const cutRows=X.cuts.map(c=>{acc+=c.save;return{...c,acc};});
  const adv=[];
- adv.push(`Over the last ${X.est?'few weeks (projected to a full month)':mo(X.n)} you spent about ${nf(X.normal)} a month: ${nf(X.lean)} on needs and ${nf(X.wants)} on wants.`);
+ adv.push(`${X.U.days>=7?`Based on your last ${X.U.days} days of records, you usually spend`:`Over the last ${X.est?'few weeks (projected to a full month)':mo(X.n)} you spent`} about ${nf(X.normal)} a month: ${nf(X.lean)} on needs and ${nf(X.wants)} on wants.`);
  if(runN!==null)adv.push(`If your salary stopped today, your money (${nf(X.cash)}) would last about ${runN.toFixed(1)} months at your normal spending, or ${runL.toFixed(1)} months if you cut back to needs only.`);
  else adv.push('Set your spending money and savings balances on the My money page to see how long your money would last.');
  if(X.gap>0)adv.push(`To leave in ${mo(X.quit)} with a ${moA(X.cush)} cushion (${nf(X.target)}), you'd need to save about ${nf(X.perMonth)} every month from now.${X.kept!==null?` Lately you've been keeping about ${nf(X.kept)} a month${onTrack?' — enough for this plan.':`, so you're ${nf(X.perMonth-X.kept)} a month short.`}`:''}`);
@@ -1280,11 +1298,11 @@ V.plan=()=>{
  <p class="meta">${X.cash!==null?`You have ${nf(X.cash)} (spending money + savings).`:'Set your balances on <a href="#money">My money</a> to compare.'}${X.gap?` Still to save: <b>${nf(X.gap)}</b> — about <b>${nf(X.perMonth)}</b> a month.`:X.cash!==null?' <b class="tl l0">You have enough for this cushion.</b>':''}</p>
  ${X.cash!==null&&X.target?`<div style="margin-top:12px">${prog({p:Math.min(100,pct(X.have,X.target)),lvl:X.gap?1:0},1)}</div>`:''}
  <div class="form-grid" style="margin-top:16px"><div><label class="lb">Leave my job in</label>${sel('planQuit',[[3,'3 months'],[6,'6 months'],[12,'1 year']],X.quit)}</div><div><label class="lb">Cushion to have saved</label>${sel('planCushion',[[3,'3 months of costs'],[6,'6 months of costs'],[12,'12 months of costs']],X.cush)}</div><div><label class="lb">Based on</label>${sel('planBasis',[['normal','My normal month'],['lean','A lean month (needs only)']],X.basis)}</div></div></div>
- <div class="kp">${kpi('Normal month',nf(X.normal),X.est?'projected from this month':`average of ${mo(X.n)}`)}${kpi('Lean month',nf(X.lean),'needs only')}${kpi('Your runway now',runN!==null?runN.toFixed(1)+' months':'—',runL!==null?`${runL.toFixed(1)} months on needs only`:'set balances in My money')}${kpi('Saving per month',X.kept!==null?`<span class="${onTrack===false?'tl l3':onTrack?'tl l0':''}">${nf(X.kept)}</span>`:'—',X.kept!==null?`plan needs ${nf(X.perMonth)}`:'record your salary')}</div></section>
+ <div class="kp">${kpi('Normal month',nf(X.normal),X.U.days>=7?`from ${X.U.days} days of records`:X.est?'projected from this month':`average of ${mo(X.n)}`)}${kpi('Lean month',nf(X.lean),'needs only')}${kpi('Your runway now',runN!==null?runN.toFixed(1)+' months':'—',runL!==null?`${runL.toFixed(1)} months on needs only`:'set balances in My money')}${kpi('Saving per month',X.kept!==null?`<span class="${onTrack===false?'tl l3':onTrack?'tl l0':''}">${nf(X.kept)}</span>`:'—',X.kept!==null?`plan needs ${nf(X.perMonth)}`:'record your salary')}</div></section>
  <div class="card" style="margin-bottom:16px"><div class="ch"><h2>What your numbers say</h2></div><div class="ins">${adv.map((t,i)=>`<div class="in ${i===adv.length-1?'warn':'info'}"><i></i><span>${esc(t)}</span></div>`).join('')}</div></div>
  <div class="grid g2">
  <div class="card"><div class="ch"><h2>How much to save</h2></div>${tbl([H('Living costs for'),H('Amount needed',1),H('Still to save',1),H('Per month for 3 mo',1),H('6 mo',1),H('1 year',1)],rows)}<p class="mu xs" style="margin-top:10px">Based on your ${X.basis==='lean'?'lean (needs-only)':'normal'} month of ${nf(X.cost)}${X.cash!==null?`, compared with the ${nf(X.cash)} you have now`:''}. Many people planning to live on less predictable income aim for 6–12 months of costs.</p></div>
- <div class="card"><div class="ch"><h2>Your monthly cost of living</h2></div>${hbars(Object.entries(X.cats).map(([k,v])=>({name:cName(k),v:Math.round(v),col:cCol(k),sub:'/month'})).sort((a,b)=>b.v-a.v))}<p class="mu xs" style="margin-top:10px">${X.est?'Projected from this month so far — it gets more accurate after a full month.':`Average of ${X.use.map(m=>monL(m.ym)).join(', ')}.`}</p></div>
+ <div class="card"><div class="ch"><h2>Your monthly cost of living</h2></div>${hbars(Object.entries(X.cats).map(([k,v])=>({name:cName(k),v:Math.round(v),col:cCol(k),sub:'/month'})).sort((a,b)=>b.v-a.v))}<p class="mu xs" style="margin-top:10px">${X.U.days>=7?`Your usual monthly amounts, learned from ${X.U.days} days of records${X.U.est?' — they get more accurate the longer you record':''}. The same figures appear on your Budgets page.`:X.est?'Projected from this month so far — it gets more accurate after a full month.':`Average of ${X.use.map(m=>monL(m.ym)).join(', ')}.`}</p></div>
  <div class="card"><div class="ch"><h2>Where to find the money</h2></div>${cutRows.length?`<table><thead><tr><th>Want</th><th class="r">Per month</th><th class="r">Halve it</th><th class="r">Running total</th></tr></thead><tbody>${cutRows.map(c=>`<tr><td>${esc(c.name)}<br><span class="mu xs">${esc(c.cat)}</span></td><td class="r">${nf(c.m)}</td><td class="r">+${nf(c.save)}</td><td class="r">${nf(c.acc)}</td></tr>`).join('')}</tbody></table>${X.gap?`<p class="mu xs" style="margin-top:10px">${acc>=X.perMonth-(X.kept||0)?'Halving these would cover the monthly shortfall for this plan.':'Halving all of these still leaves a gap — you may need a longer timeline or a smaller cushion.'}</p>`:''}`:'<p class="mu sm">No “want” spending recorded yet.</p>'}</div>
  <div class="card"><div class="ch"><h2>Monthly spending history</h2></div>${trend(12,m=>mon(m).all,{h:140})}<p class="mu xs">Every month you record makes your averages more accurate.</p></div>
  </div>
@@ -1705,8 +1723,18 @@ const A={
  openRep:(a,ev)=>{ev.preventDefault();S.ui.rep.k='m';S.ui.rep.ym=a.dataset.ym;lsSet('rep-'+a.dataset.ym,'1');location.hash='reports';},
  dismissRep:a=>{lsSet('rep-'+a.dataset.ym,'1');render();},
  budOpen:a=>{S.ui.openCat[a.dataset.k]=!S.ui.openCat[a.dataset.k];render();},
- budSuggest:async()=>{const b={};if(!bget('all')&&suggest('all'))b.all=Math.ceil(suggest('all')/10000)*10000;for(const[c] of catsSorted()){const s=suggest('c:'+c);if(!bget('c:'+c)&&s)b['c:'+c]=Math.ceil(s/5000)*5000;}
-  if(!Object.keys(b).length)return;await cfgSet('budgets',{b});toast(`Set ${Object.keys(b).length} budgets from your 3-month averages (rounded up). Adjust any of them below.`);},
+ budFill:async a=>{
+  const aim=a.dataset.mode==='aim',u=($('#aimU')||{}).value||'pct',raw=($('#aimV')||{}).value||'';
+  let red=0;if(aim){if(u==='pct'){red=parseFloat(raw);if(!(red>0&&red<100)){toast('Enter a percentage between 1 and 99.','w');return;}}else{red=parseAmt(raw);if(!(red>0)){toast('Enter an amount to reduce by.','w');return;}}S.ui.aimV=raw;S.ui.aimU=u;}
+  const tgt=us=>{let v=us;if(aim)v=u==='pct'?us*(1-red/100):us-red;return Math.max(1000,Math.round(v/1000)*1000);};
+  const b={},lines=[];
+  for(const[c,cv] of catsSorted()){const us=usualOf('c:'+c);if(!bget('c:'+c)&&us){b['c:'+c]=tgt(us);lines.push(cv.n);}}
+  const sum=Object.values(b).reduce((s,v)=>s+v,0)+catsSorted().filter(([c])=>!b['c:'+c]).reduce((s,[c])=>s+bget('c:'+c),0);
+  if(!+D.bud.all&&usualOf('all'))b.all=sum||tgt(usualOf('all'));
+  if(!Object.keys(b).length)return;await cfgSet('budgets',{b});
+  const usT=lines.reduce((s,n)=>s,0);
+  toast(aim?`Set ${lines.length} targets ${u==='pct'?red+'% ':nf(red)+' '+D.P.cur+' '}below your usual spending. Adjust any of them below.`:`Set ${lines.length} targets at your usual spending. Adjust any of them below.`);},
+ budAll:async a=>{await cfgSet('budgets',{b:{all:+a.dataset.v}});toast('Overall limit set to '+nf(+a.dataset.v)+' '+D.P.cur);},
  applyLim:async a=>{await cfgSet('budgets',{b:{all:+a.dataset.v}});toast('Monthly spending limit set to '+nf(+a.dataset.v));},
  useRec:async()=>{const m=Object.values(D.rec).filter(r=>r&&!r.off&&!r.x).reduce((s,r)=>s+recMonthly(r),0);await cfgSet('prefs',{fixed:m});},
  payDue:async a=>{const r=D.rec[a.dataset.id],d=a.dataset.d;if(!r)return;const e={id:recId(a.dataset.id,d),m:+r.m||0,d:r.n,c:r.c,s:r.s,p:r.p,t:d===D.T?nowT():d+'T12:00',r:a.dataset.id,rd:d};
@@ -1748,7 +1776,7 @@ const CH={
  stA:el=>{if(el.value){S.ui.st.a=el.value;render();}},stB:el=>{if(el.value){S.ui.st.b=el.value;render();}},
  chkC:el=>{const k=S.ui.chk;k.c=el.value;k.s=(subsSorted(k.c)[0]||[''])[0];$('#ks').innerHTML=subOpts(k.c,k.s);renderChk();},chkS:el=>{S.ui.chk.s=el.value;renderChk();},
  bud:async el=>{const v=el.value.trim(),m=v?parseAmt(v):0;if(Number.isNaN(m)||m<0){toast('That amount is not valid.','w');el.value=inputAmt(bget(el.dataset.k));return;}if(m===bget(el.dataset.k))return;
-  try{await cfgSet('budgets',{b:{[el.dataset.k]:m}});toast(m?'Budget saved: '+nf(m):'Budget removed');}catch(_){}},
+  try{await cfgSet('budgets',{b:{[el.dataset.k]:m}});toast(m?'Target saved: '+nf(m)+' '+D.P.cur:'Target removed');}catch(_){}},
  pref:async el=>{const t=el.dataset.t,k=el.dataset.k;let v=el.value;
   if(t==='amt'){v=el.value.trim()?parseAmt(el.value):0;if(Number.isNaN(v)||v<0){toast('That amount is not valid.','w');return;}}else if(t==='num'||t==='int'){v=t==='int'?parseInt(v,10):parseFloat(v);if(!Number.isFinite(v)||v<0){toast('That number is not valid.','w');return;}}
   try{await cfgSet('prefs',{[k]:v});}catch(_){}},
