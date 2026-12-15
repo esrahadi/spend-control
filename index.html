@@ -32,6 +32,7 @@ input,select,textarea{width:100%;min-height:44px;padding:10px 12px;border-radius
 .pg{height:8px;border-radius:99px;background:var(--p3);overflow:hidden}.pg i{display:block;height:100%;border-radius:inherit;background:var(--lv,var(--du))}.pg.lg{height:12px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .acg{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin:0 0 16px}.acc h2{display:flex;align-items:center;gap:8px;font-size:17px}.acd{display:inline-block;width:10px;height:10px;border-radius:50%;flex:none}.acc-b{display:block;font:300 34px/1.1 var(--fd);letter-spacing:-.02em;margin:-4px 0 6px}.acc details{margin-top:8px}.acc summary{cursor:pointer;color:var(--mu);font-size:13px;min-height:36px;display:flex;align-items:center;gap:6px;list-style:none}.acc summary::-webkit-details-marker{display:none}.acc summary::before{content:'›';font-size:17px;line-height:1;transition:transform .15s}.acc details[open] summary::before{transform:rotate(90deg)}.acc table{margin-top:6px}
+.xsw{margin:-2px 0 14px}.xsw .chip{min-width:88px;justify-content:center}
 </style>
 </head>
 <body>
@@ -231,7 +232,7 @@ function derive(){
    const pr=ex.get(id);
    if(!pr||rank(o)>rank(pr)||(rank(o)===rank(pr)&&o.ua>pr.ua))ex.set(id,o);
   }
-  for(const [id,i] of Object.entries(doc.inc||{}))if(i&&!i.x&&typeof i.m==='number')inc.push({id,ym,m:Math.round(i.m),d:String(i.d||'Income'),t:String(i.t||ym+'-01'),ca:String(i.ca||''),a:String(i.a||'')});
+  for(const [id,i] of Object.entries(doc.inc||{}))if(i&&!i.x&&typeof i.m==='number')inc.push({id,ym,m:Math.round(i.m),d:String(i.d||'Income'),t:String(i.t||ym+'-01'),ca:String(i.ca||''),a:String(i.a||''),f:String(i.f||''),n:String(i.n||'')});
  }
  const all=[],del=[];
  for(const o of ex.values()){if(o.x===0)all.push(o);else if(o.x===1)del.push(o);}
@@ -682,10 +683,10 @@ async function removeDemo(){
  await upsert('app/meta',{mode:'live',ua:iso()});
 }
 /* ===== UI helpers, shell, views ===== */
-const IC={home:'M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z',list:'M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01',chart:'M3 21h18M6 17v-5M11 17V6M16 17v-8M21 17v-3',plus:'M12 5v14M5 12h14',grid:'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z',food:'M7 3v8M4 3v5a3 3 0 0 0 6 0V3M7 11v10M17 21V3c-2 1.5-3 4.5-3 8h3',wallet:'M3 7h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM3 7l12-4v4M17 14h.01',q:'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM9.1 9a3 3 0 0 1 5.8 1c0 2-3 2-3 4M12 17h.01',repeat:'M17 2l4 4-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4M21 13v2a3 3 0 0 1-3 3H3',coins:'M12 3c4.4 0 8 1.3 8 3s-3.6 3-8 3-8-1.3-8-3 3.6-3 8-3zM4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6',file:'M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M8 13h8M8 17h5',spark:'M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2z',tag:'M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8zM7.5 7.5h.01',sliders:'M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1M15 4v4M9 10v4M17 16v4',x:'M18 6L6 18M6 6l12 12',left:'M15 18l-6-6 6-6',right:'M9 18l6-6-6-6',down:'M12 3v12M7 10l5 5 5-5M5 21h14',search:'M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM21 21l-4.3-4.3',cash:'M2 6h20v12H2zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6 12h.01M18 12h.01',swap:'M7 7h13l-4-4M17 17H4l4 4',bank:'M3 10h18M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18M12 3l9 5H3z',target:'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM12 18a6 6 0 1 0 0-12 6 6 0 0 0 0 12zM12 14a2 2 0 1 0 0-4 2 2 0 0 0 0 4z'};
+const IC={in:'M12 3v12M7 10l5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4',home:'M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z',list:'M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01',chart:'M3 21h18M6 17v-5M11 17V6M16 17v-8M21 17v-3',plus:'M12 5v14M5 12h14',grid:'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z',food:'M7 3v8M4 3v5a3 3 0 0 0 6 0V3M7 11v10M17 21V3c-2 1.5-3 4.5-3 8h3',wallet:'M3 7h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM3 7l12-4v4M17 14h.01',q:'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM9.1 9a3 3 0 0 1 5.8 1c0 2-3 2-3 4M12 17h.01',repeat:'M17 2l4 4-4 4M3 11V9a3 3 0 0 1 3-3h15M7 22l-4-4 4-4M21 13v2a3 3 0 0 1-3 3H3',coins:'M12 3c4.4 0 8 1.3 8 3s-3.6 3-8 3-8-1.3-8-3 3.6-3 8-3zM4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6',file:'M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M8 13h8M8 17h5',spark:'M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2z',tag:'M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8zM7.5 7.5h.01',sliders:'M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1M15 4v4M9 10v4M17 16v4',x:'M18 6L6 18M6 6l12 12',left:'M15 18l-6-6 6-6',right:'M9 18l6-6-6-6',down:'M12 3v12M7 10l5 5 5-5M5 21h14',search:'M11 19a8 8 0 1 0 0-16 8 8 0 0 0 0 16zM21 21l-4.3-4.3',cash:'M2 6h20v12H2zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6 12h.01M18 12h.01',swap:'M7 7h13l-4-4M17 17H4l4 4',bank:'M3 10h18M5 10v8M9.5 10v8M14.5 10v8M19 10v8M3 20h18M12 3l9 5H3z',target:'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM12 18a6 6 0 1 0 0-12 6 6 0 0 0 0 12zM12 14a2 2 0 1 0 0-4 2 2 0 0 0 0 4z'};
 const ic=n=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${IC[n]}"/></svg>`;
-const NAV=[['home','Home','home','Overview'],['activity','Activity','list'],['stats','Analytics','chart'],['food','Food','food'],['budgets','Budgets','wallet','Control'],['check','Do I need this?','q'],['bills','Bills & recurring','repeat'],['money','My money','bank','Money'],['salary','Salary','cash'],['savings','Savings & goals','coins'],['loans','Loans & lending','swap'],['plan','Freedom plan','target'],['reports','Reports','file'],['coach','Coach','spark'],['cats','Categories','tag','Setup'],['prefs','Preferences','sliders']];
-const TITLES={home:'This month',activity:'Activity',stats:'Analytics',food:'Food spending',budgets:'Budgets',check:'Do I really need this?',bills:'Bills & recurring',money:'My money',salary:'Your salary',loans:'Loans & lending',plan:'Freedom plan',savings:'Savings & goals',reports:'Reports',coach:'Your coach',cats:'Categories',prefs:'Preferences'};
+const NAV=[['home','Home','home','Overview'],['activity','Activity','list'],['stats','Analytics','chart'],['food','Food','food'],['budgets','Budgets','wallet','Control'],['check','Do I need this?','q'],['bills','Bills & recurring','repeat'],['money','My money','bank','Money'],['income','Income','in'],['salary','Salary','cash'],['savings','Savings & goals','coins'],['loans','Loans & lending','swap'],['plan','Freedom plan','target'],['reports','Reports','file'],['coach','Coach','spark'],['cats','Categories','tag','Setup'],['prefs','Preferences','sliders']];
+const TITLES={home:'This month',activity:'Activity',stats:'Analytics',food:'Food spending',budgets:'Budgets',check:'Do I really need this?',bills:'Bills & recurring',money:'My money',income:'Income',salary:'Your salary',loans:'Loans & lending',plan:'Freedom plan',savings:'Savings & goals',reports:'Reports',coach:'Your coach',cats:'Categories',prefs:'Preferences'};
 let view='home';
 
 function toast(msg,kind,action,label,ms){
@@ -808,14 +809,13 @@ V.activity=()=>{
   <div><label class="lb" for="ap">Period</label><select id="ap" data-ch="actPer">${[['month','This month'],['last','Last month'],['7','Last 7 days'],['30','Last 30 days'],['year','This year'],['all','All time']].map(([v,l])=>`<option value="${v}"${u.per===v?' selected':''}>${l}</option>`).join('')}</select></div>
   <div><label class="lb" for="ac">Category</label><select id="ac" data-ch="actCat"><option value="">All categories</option>${catsSorted(true).map(([k,v])=>`<option value="${esc(k)}"${u.cat===k?' selected':''}>${esc(v.n)}</option>`).join('')}</select></div>
   <div><label class="lb" for="aac">Account</label><select id="aac" data-ch="actAcc"><option value="">All accounts</option>${acctsSorted(true).map(([k,v])=>`<option value="${esc(k)}"${u.acc===k?' selected':''}>${esc(v.n)}${v.x?' (removed)':''}</option>`).join('')}</select></div>
-  <div><label class="lb" for="apm">Payment</label><select id="apm" data-ch="actPay"><option value="">All methods</option>${paysSorted(true).map(([k,v])=>`<option value="${esc(k)}"${u.pay===k?' selected':''}>${esc(v.n)}</option>`).join('')}</select></div>
  </div></div><div id="actOut"></div>`;
 };
 function actFiltered(){
  const u=S.ui.act,T=D.T;let a='0000-01-01',b='9999-12-31';
  if(u.per==='month'){a=ymOf(T)+'-01';b=T;}else if(u.per==='last'){const p=ymAdd(ymOf(T),-1);a=p+'-01';b=p+'-'+pad(dimYm(p));}else if(u.per==='7'){a=addD(T,-6);b=T;}else if(u.per==='30'){a=addD(T,-29);b=T;}else if(u.per==='year'){a=T.slice(0,4)+'-01-01';b=T;}
  const q=norm(u.q);
- const l=exIn(a,b).filter(e=>(!u.cat||e.c===u.cat)&&(!u.pay||e.p===u.pay)&&(!u.acc||acctShow(e)===u.acc)&&(!q||norm([e.d,e.n,cName(e.c),sName(e.c,e.s),pName(e.p),aName(acctShow(e)),nf(e.m)].join(' ')).includes(q)));
+ const l=exIn(a,b).filter(e=>(!u.cat||e.c===u.cat)&&(!u.acc||acctShow(e)===u.acc)&&(!q||norm([e.d,e.n,cName(e.c),sName(e.c,e.s),pName(e.p),aName(acctShow(e)),nf(e.m)].join(' ')).includes(q)));
  return{l,a,b};
 }
 function renderAct(){
@@ -856,7 +856,7 @@ V.stats=()=>{
   <div class="card"><div class="ch"><h2>Top subcategories</h2></div>${hbars(subRows(L).slice(0,10))}</div>
   <div class="card"><div class="ch"><h2>Most frequent purchases</h2></div>${fr.length?`<table><thead><tr><th>Item</th><th class="r">Times</th><th class="r">Total</th><th class="r">Average</th></tr></thead><tbody>${fr.map(f=>`<tr><td data-l="Item">${esc(f.label)}</td><td class="r" data-l="Times">${f.n}</td><td class="r" data-l="Total">${nf(f.m)}</td><td class="r" data-l="Average">${nf(f.m/f.n)}</td></tr>`).join('')}</tbody></table>`:'<p class="mu sm">Nothing yet.</p>'}</div>
   <div class="card"><div class="ch"><h2>Needs vs wants</h2></div>${tot?hbars([{name:'Needs (essential)',v:tot-want,col:'#8fe3b8',sub:Math.round(pct(tot-want,tot))+'%'},{name:'Wants (discretionary)',v:want,col:'#ff8fa3',sub:Math.round(pct(want,tot))+'%'}]):'<p class="mu sm">No spending in this period.</p>'}<p class="mu xs" style="margin-top:12px">Each subcategory is marked as a need or a want under <a href="#cats">Categories</a>.</p></div>
-  <div class="card"><div class="ch"><h2>Payment methods</h2></div>${hbars(byKey(L,e=>e.p).map(g=>({name:pName(g.k),v:g.m,col:'#6f8fc7',sub:g.n+'×'})))}</div>
+  <div class="card"><div class="ch"><h2>Paid from</h2></div>${hbars(byKey(L,e=>acctShow(e)).map(g=>({name:aName(g.k),v:g.m,col:'#6f8fc7',sub:g.n+'×'})))}</div>
   <div class="card"><div class="ch"><h2>By day of week</h2></div>${weekdays(L)}</div>
   <div class="card"><div class="ch"><h2>Small purchases</h2></div>${smallCard(L,tot)}</div>
  </div>
@@ -926,7 +926,7 @@ V.food=()=>{
  </div>`;
 };
 /* budgets */
-const incRow=i=>`<button type="button" class="txr" data-act="incEdit" data-id="${esc(i.id)}"><span class="dot" style="background:var(--ok)">+</span><span class="mid"><b>${esc(i.d)}</b><span>${dayL(i.t)} · tap to edit</span></span><span class="amt">${nf(i.m)}</span></button>`;
+const incRow=i=>`<button type="button" class="txr" data-act="incEdit" data-id="${esc(i.id)}"><span class="dot" style="background:var(--ok)">+</span><span class="mid"><b>${esc(i.f?(i.d==='From someone'?'From '+i.f:i.d+' from '+i.f):i.d)}</b><span>${dayL(i.t)} · into ${esc(aName(acctOf(i)))}${i.n?' · '+esc(i.n):''}</span></span><span class="amt">${nf(i.m)}</span></button>`;
 const usualOf=k=>{const u=usual();if(u.days<7)return 0;return Math.round(k==='all'?u.tot:k.startsWith('c:')?(u.cat[k.slice(2)]||0):(u.sub[k.slice(2)]||0));};
 function budRow(k,name,col,spent,isSub){
  const lim=bget(k),st=bst(spent,lim),us=usualOf(k),u=usual(),auto=k.startsWith('c:')&&subsBudgeted(k.slice(2));
@@ -1151,12 +1151,12 @@ function loanForm(id){
  formSheet(id?'Edit loan':'Add a loan',`${fld('ln','Loan name',r.n,'data-focus placeholder="Car loan, personal loan…" maxlength="60"')}
  <div class="r2">${fld('lm','Monthly instalment ('+esc(D.P.cur)+')',inputAmt(+r.m),'inputmode="decimal"')}${fld('lb','Balance left to pay',inputAmt(id?loanStats(id,r).rem:+r.bal),'inputmode="decimal"')}</div>
  <div class="r2">${fld('lo','Original loan amount (optional)',inputAmt(+r.orig),'inputmode="decimal" placeholder="for the progress bar"')}${fld('lst',id?'Next payment date':'First payment date',id?(loanStats(id,r).next||r.st):r.st,'type="date"')}</div>
- <div class="r2">${sel('lp','Paid by',payOpts(r.p))}${sel('la','From account',acctOpts(aOk(r.a)?r.a:defAcct('acctNC')))}</div>${id?`<label class="row sm" style="margin:4px 0 8px"><input type="checkbox" id="loff"${r.off?' checked':''}> Pause reminders</label>`:''}
+ ${sel('la','From account',acctOpts(aOk(r.a)?r.a:defAcct('acctNC')))}${id?`<label class="row sm" style="margin:4px 0 8px"><input type="checkbox" id="loff"${r.off?' checked':''}> Pause reminders</label>`:''}
  <p class="mu xs">Each payment you confirm is recorded as an expense in Loans &amp; debt and lowers the balance.</p>`,'Save loan',async()=>{
   const m=reqAmt('lm');if(m===null)return;const n=val('ln').trim();if(!n){toast('Give the loan a name.','w');return;}
   const bal=val('lb').trim()?parseAmt(val('lb')):0;if(!(bal>0)){toast('Enter the balance you still have to pay.','w');return;}
   const orig=val('lo').trim()?parseAmt(val('lo')):0;const lid=id||slug(n);
-  await cfgSet('rec',{list:{[lid]:{n,m,c,s,p:val('lp'),a:val('la'),f:'m',st:val('lst')||D.T,kind:'loan',bal,bd:D.T,orig:Math.max(orig||0,bal),off:id&&$('#loff').checked?1:0,x:0}}});
+  await cfgSet('rec',{list:{[lid]:{n,m,c,s,p:payFor(val('la'),r.p),a:val('la'),f:'m',st:val('lst')||D.T,kind:'loan',bal,bd:D.T,orig:Math.max(orig||0,bal),off:id&&$('#loff').checked?1:0,x:0}}});
   closeSheet();toast('Loan saved');
  },id?`<button type="button" class="btn ghost bad grow" data-act="recDel" data-id="${esc(id)}">Delete</button>`:'');
 }
@@ -1208,7 +1208,8 @@ const potsSet=()=>acctsSorted().some(([,a])=>tracked(a));
 const firstOf=kd=>{const r=acctsSorted().find(([k,a])=>a.kd===kd&&(kd!=='spend'||k!=='cash'))||acctsSorted().find(([,a])=>a.kd===kd);return r?r[0]:(kd==='save'?'save':'spend');};
 function defAcct(key){const v=lsGet(key||'acct');if(aOk(v))return v;if(aOk('spend'))return'spend';return firstOf('spend');}
 const isLegacy=()=>{const P=D.acct.pots||{};return!!(P.spend&&P.spend.sd&&P.spend.n==='Spending money'&&!(P.cash&&P.cash.sd));};
-const payAcct=e=>{const k=acctShow(e);return e.p==='cash'&&k==='cash'?'Cash':pName(e.p)+' · '+aName(k);};
+const payAcct=e=>aName(acctShow(e));
+const payFor=(a,p0)=>a==='cash'&&D.pays.cash?'cash':p0&&p0!=='cash'&&D.pays[p0]?p0:nonCashPay();
 function parseSigned(v){v=String(v??'').trim();const neg=/^[-−]/.test(v);const m=parseAmt(v.replace(/^[-−]\s*/,''));return Number.isNaN(m)?NaN:neg?-m:m;}
 const inputSigned=m=>m<0?'-'+inputAmt(-m):inputAmt(m);
 function counts(item,p){const d=String(item.t||'').slice(0,10);if(!p||!p.sd||d<p.sd)return false;const ca=item.ca;return ca?ca>(p.sa||''):d>p.sd;}
@@ -1349,7 +1350,7 @@ const MONEY_ACTS={
  acctDel:async a=>{const id=a.dataset.id,B=balances();if(!await ask('Remove '+aName(id)+'?',`It won't show in your totals or when you add expenses${B[id]&&B[id].bal?` (its balance of ${nf(B[id].bal)} won't count any more)`:''}. Past records from it stay in your history.`,'Remove',1))return;await cfgSet('acct',{pots:{[id]:{x:1}}});toast('Account removed');},
  acctAct:a=>{S.ui.act.acc=a.dataset.id;S.ui.act.per='month';location.hash='#activity';},
  mvDel:async a=>{if(!await ask('Delete this transfer?','Both account balances will be recalculated without it.','Delete',1))return;await cfgSet('acct',{moves:{[a.dataset.id]:{x:1}}});toast('Transfer deleted');},
- acctSet:a=>{const box=a.closest('[data-for]');if(!box)return;const inp=$('#'+box.dataset.for);if(inp)inp.value=a.dataset.k;box.querySelectorAll('.chip').forEach(b=>{const on=b===a;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);});},
+ acctSet:(a,ev)=>{const box=a.closest('[data-for]');if(!box)return;const inp=$('#'+box.dataset.for);if(inp){inp.value=a.dataset.k;if(ev)inp.dataset.touched='1';}box.querySelectorAll('.chip').forEach(b=>{const on=b===a;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);});},
  srcPick:a=>{
   if(!ctx||!ctx.f)return;const k=a.dataset.k;ctx.f.a=k;
   $$('#xsrc .chip').forEach(b=>{const on=b.dataset.k===k;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);});
@@ -1432,6 +1433,56 @@ const PLAN_ACTS={
   try{await navigator.clipboard.writeText(txt);toast('Copied. Open the Claude app, paste it into a new chat and send.');}
   catch(_){const o=$('#planOut');if(o){o.innerHTML='<p class="mu xs" style="margin:12px 0 6px">Select all of the text below and copy it:</p><textarea readonly style="min-height:180px;font-size:13px"></textarea>';const t=$('textarea',o);t.value=txt;t.focus();t.select();}}
  }
+};
+/* income: salary, bonus and money received from people */
+const INC_TYPES=['Salary','Bonus','From someone','Gift','Refund','Sold something','Trading','Other income'];
+const isSal=i=>/salary/i.test(i.d);
+const incFromList=()=>[...new Set(D.inc.slice().sort((a,b)=>a.t<b.t?1:-1).map(i=>i.f).filter(Boolean).concat(Object.values(D.lend).filter(l=>l&&!l.x).map(l=>l.p).filter(Boolean)))].slice(0,40);
+const incAKey=d=>/salary/i.test(d)?'inAS':'inA';
+function incDefType(){const ym=ymOf(D.T);return D.P.income&&!D.inc.some(i=>i.ym===ym&&isSal(i))?'Salary':'From someone';}
+V.income=()=>{
+ const u=S.ui.inc||(S.ui.inc={per:'month'}),cur=esc(D.P.cur);
+ const ym=ymOf(D.T),lm=ymAdd(ym,-1),y=D.T.slice(0,4),sum=l=>l.reduce((a,i)=>a+i.m,0);
+ const thisM=D.inc.filter(i=>i.ym===ym),lastM=D.inc.filter(i=>i.ym===lm),yr=D.inc.filter(i=>i.t.slice(0,4)===y);
+ const PER={month:['This month',thisM],last:['Last month',lastM],year:['This year',yr],all:['All time',D.inc]};
+ const[pl,list]=PER[u.per]||PER.month,sorted=list.slice().sort((a,b)=>(b.t+(b.ca||''))>(a.t+(a.ca||''))?1:-1);
+ const byType={},byFrom={};for(const i of list){byType[i.d]=(byType[i.d]||0)+i.m;if(i.f)byFrom[i.f]=(byFrom[i.f]||0)+i.m;}
+ const COL=['#8fe3b8','#5aa9ff','#ffd36b','#c3a6ff','#ff9db0','#7fd6e8','#ffb37a','#b8c4d6'];
+ const bars=o=>hbars(Object.entries(o).sort((a,b)=>b[1]-a[1]).slice(0,10).map(([name,v],i)=>({name,v,col:COL[i%COL.length]})));
+ return`<section class="hero"><div><p class="mu">Income this month</p><div class="big"><small>${cur}</small>${nf(sum(thisM))}</div><p class="meta">Salary ${nf(sum(thisM.filter(isSal)))} · everything else ${nf(sum(thisM.filter(i=>!isSal(i))))}</p>
+ <div class="row" style="margin-top:16px"><button class="btn pri" type="button" data-act="incNew">+ Add income</button><button class="btn" type="button" data-act="incFrom">Money from someone</button></div></div>
+ <div class="kp">${kpi('Last month',nf(sum(lastM)),monL(lm))}${kpi('This year',nf(sum(yr)),y)}</div></section>
+ <div class="chips" role="group" aria-label="Show income for" style="margin-bottom:14px">${Object.entries(PER).map(([k,[l]])=>`<button type="button" class="chip${(PER[u.per]?u.per:'month')===k?' on':''}" data-act="incPer" data-k="${k}" aria-pressed="${(PER[u.per]?u.per:'month')===k}">${l}</button>`).join('')}</div>
+ <div class="grid g2">
+ <div class="card"><div class="ch"><h2>${pl}</h2><span class="mu sm">${list.length} ${list.length===1?'entry':'entries'} · ${nf(sum(list))}</span></div>${sorted.length?`<div class="tx">${sorted.slice(0,200).map(incRow).join('')}</div>`:`<p class="mu sm">Nothing recorded ${pl==='All time'?'yet':pl.toLowerCase()}. Tap <b>+ Add income</b> when you get paid or someone sends you money.</p>`}</div>
+ <div class="card"><div class="ch"><h2>By type</h2></div>${list.length?bars(byType):'<p class="mu sm">Nothing to show yet.</p>'}${Object.keys(byFrom).length?`<h3 style="margin:22px 0 10px">Who it came from</h3>${bars(byFrom)}`:''}
+ <p class="mu xs" style="margin-top:16px">Money people pay back after you lent it to them isn't income — record it on <a href="#loans">Loans &amp; lending</a>, so it's not counted twice.</p></div>
+ </div>`;
+};
+function incForm(id,preset){
+ const ex=id?D.inc.find(i=>i.id===id):null,ty=ex?ex.d:(preset&&preset.d)||incDefType(),types=INC_TYPES.slice();
+ if(!types.includes(ty))types.push(ty);
+ const amt=ex?ex.m:ty==='Salary'?+D.P.income||0:0;
+ formSheet(ex?'Edit income':'Add income',`${ex?'':`<div class="chips xsw" role="group" aria-label="What are you recording?"><button type="button" class="chip" data-act="swExp" aria-pressed="false">Expense</button><button type="button" class="chip on" aria-pressed="true">Income</button></div>`}
+ <div class="amtbox"><span>${esc(D.P.cur)}</span><input id="im" inputmode="decimal" placeholder="${nf(0)}" value="${inputAmt(amt)}" data-focus aria-label="Amount received"></div>
+ <p class="lb" id="ilL">What is it?</p><input type="hidden" id="il" value="${esc(ty)}"><div class="chips" data-for="il" role="group" aria-labelledby="ilL">${types.map(x=>`<button type="button" class="chip${x===ty?' on':''}" data-act="incType" data-k="${esc(x)}" aria-pressed="${x===ty}">${esc(x)}</button>`).join('')}</div>
+ ${fld('if','From (optional)',ex?ex.f||'':'','list="ifL" maxlength="60" placeholder="e.g. Ahmed, Mom, company name"')}<datalist id="ifL">${incFromList().map(n=>`<option value="${esc(n)}"></option>`).join('')}</datalist>
+ <p class="mu xs" id="ifH" style="margin:-6px 0 12px"${ty==='From someone'?'':' hidden'}>Getting back money you lent? Record it on Loans &amp; lending instead, so it isn't counted as income.</p>
+ ${fld('it','Date',ex?ex.t.slice(0,10):D.T,'type="date"')}${acctPick('ia','Paid into',ex?acctOf(ex):defAcct(incAKey(ty)))}
+ ${fld('in','Note (optional)',ex?ex.n||'':'','maxlength="140" placeholder="Anything worth remembering"')}`,ex?'Save changes':'Save income',async()=>{
+  const m=reqAmt('im');if(m===null)return;const t=val('it')||D.T,nid=ex?ex.id:uid(),d=val('il')||'Other income',f=val('if').trim(),ac=val('ia');
+  await upsert(mPath(ymOf(t)),{inc:{[nid]:{m,d,f,n:val('in').trim(),t,a:ac,x:0,ca:(ex&&ex.ca)||iso()}}});
+  if(ex&&ex.ym!==ymOf(t))await upsert(mPath(ex.ym),{inc:{[nid]:{x:1}}});
+  lsSet(incAKey(d),ac);
+  closeSheet();toast(ex?'Income updated: '+nf(m):`Saved ${nf(m)}${f?' from '+f:''} into ${aName(ac)}`);
+ },ex?`<button type="button" class="btn ghost bad grow" data-act="incDel" data-id="${esc(ex.id)}" data-ym="${ex.ym}">Delete</button>`:'');
+}
+const INC_ACTS={
+ incNew:()=>incForm(),incEdit:a=>incForm(a.dataset.id),incFrom:()=>incForm(null,{d:'From someone'}),
+ incPer:a=>{S.ui.inc={per:a.dataset.k};render();},
+ incType:a=>{const ia=$('#ia'),was=val('il');A.acctSet(a);const k=a.dataset.k,im=$('#im');
+  if(ia&&!ia.dataset.touched&&incAKey(was)!==incAKey(k)){const nk=defAcct(incAKey(k)),ch=$(`#sf [data-for=ia] .chip[data-k="${nk}"]`);if(ch){A.acctSet(ch);delete ia.dataset.touched;}}if(k==='Salary'&&im&&!im.value.trim()&&+D.P.income)im.value=inputAmt(+D.P.income);const h=$('#ifH');if(h)h.hidden=k!=='From someone';if(k==='From someone'&&$('#if')&&!$('#if').value)$('#if').focus();},
+ swExp:()=>openExpense(),swInc:()=>incForm()
 };
 /* reports */
 function rep(ym){
@@ -1528,7 +1579,7 @@ V.coach=()=>{
 /* categories */
 V.cats=()=>`<div class="row" style="margin-bottom:14px"><button class="btn pri" type="button" data-act="catNew">${ic('plus')}New category</button><p class="mu sm">Tap a subcategory to rename it, mark it as a need or want, or hide it. History is always kept.</p></div>
 ${catsSorted(true).map(([c,v])=>`<div class="card" style="margin-bottom:12px${v.x?';opacity:.6':''}"><div class="ch"><span style="flex:none;width:14px;height:14px;border-radius:4px;background:${okCol(v.col)}"></span><h2>${esc(v.n)}${v.x?' · hidden':''}</h2><button class="btn sm ghost" type="button" data-act="catEdit" data-k="${esc(c)}">Edit</button></div><div class="chips">${subsSorted(c,true).map(([s,sv])=>`<button class="chip" type="button" data-act="subEdit" data-k="${esc(c)}" data-s="${esc(s)}"${sv.x?' style="opacity:.5"':''}>${esc(sv.n)} <b>${sv.w==='want'?'want':'need'}${sv.x?' · hidden':''}</b></button>`).join('')}<button class="chip" type="button" data-act="subNew" data-k="${esc(c)}">+ Add subcategory</button></div></div>`).join('')}
-<div class="sec"><h2>Payment methods</h2></div><div class="card"><div class="chips">${paysSorted(true).map(([k,v])=>`<button class="chip" type="button" data-act="payM" data-k="${esc(k)}"${v.x?' style="opacity:.5"':''}>${esc(v.n)}${v.x?' · hidden':''}</button>`).join('')}<button class="chip" type="button" data-act="payNew">+ Add method</button></div></div>`;
+`;
 
 /* preferences */
 const CURS=[['BHD',3],['SAR',2],['AED',2],['KWD',3],['OMR',3],['QAR',2],['USD',2],['EUR',2],['GBP',2],['INR',2],['PKR',2],['EGP',2],['JOD',3]];
@@ -1575,12 +1626,12 @@ function openExpense(e,opt){
  if(!ex&&D.pays.cash&&!D.pays.cash.x){if(f.a==='cash')f.p='cash';else if(f.p==='cash')f.p=nonCashPay();}
  const tpl=ex||f.r?[]:recentTemplates(8);
  openSheet(`<form id="xf" autocomplete="off">${head(ex?'Edit expense':f.r?'Confirm payment':'Add expense')}
+ ${!ex&&!f.r?`<div class="chips xsw" role="group" aria-label="What are you recording?"><button type="button" class="chip on" aria-pressed="true">Expense</button><button type="button" class="chip" data-act="swInc" aria-pressed="false">Income</button></div>`:''}
  <label class="amtbox"><span>${esc(D.P.cur)}</span><input id="xa" inputmode="decimal" placeholder="${nf(0)}" value="${inputAmt(f.m)}" aria-label="Amount paid" data-focus></label>
  <div class="fld"><label class="lb" for="xd">What did you buy?</label><input id="xd" value="${esc(f.d)}" placeholder="Breakfast, petrol, coffee…" maxlength="80"><div id="xsug" class="sug" hidden></div></div>
  ${tpl.length?`<p class="lb">Recent</p><div class="chips">${tpl.map((t,i)=>`<button type="button" class="chip" data-act="tplPick" data-i="${i}">${esc(t.d||sName(t.c,t.s))} <b>${nf(t.m)}</b></button>`).join('')}</div>`:''}
  <div class="r2"><div class="fld"><label class="lb" for="xc">Category</label><select id="xc">${catOpts(f.c)}</select></div><div class="fld"><label class="lb" for="xs">Subcategory</label><select id="xs">${subOpts(f.c,f.s)}</select></div></div>
  <p class="lb" id="xsrcL">Paid from</p><div class="chips" id="xsrc" role="group" aria-labelledby="xsrcL">${acctsSorted(true).filter(([k,a])=>!a.x||k===f.a).map(([k,a])=>`<button type="button" class="chip${k===f.a?' on':''}" data-act="srcPick" data-k="${esc(k)}" aria-pressed="${k===f.a}">${esc(a.n)}</button>`).join('')}</div>
- <p class="lb">How did you pay?</p><div class="chips" id="xp">${paysSorted().map(([k,v])=>`<button type="button" class="chip${k===f.p?' on':''}" data-act="payPick" data-k="${esc(k)}" aria-pressed="${k===f.p}">${esc(v.n)}</button>`).join('')}</div>
  <div class="fld"><label class="lb" for="xt">Date</label><input id="xt" type="date" value="${esc(f.t.slice(0,10))}"></div><div class="fld"><label class="lb" for="xn">Notes (optional)</label><input id="xn" value="${esc(f.n)}" maxlength="140" placeholder="Anything worth remembering"></div>
  <div id="ximp" class="impact"></div><div id="xdup" class="warnbox" hidden></div>
  <div class="sh-f">${ex?`<button type="button" class="btn ghost bad grow" data-act="xDel">Delete</button>`:''}${!ex?`<button type="button" class="btn ghost" data-act="xAgain">Save &amp; add another</button>`:''}<button type="submit" class="btn pri" id="xsave">Save</button></div></form>`,{type:'exp',f,tpl});
@@ -1627,6 +1678,7 @@ async function submitExp(again){
  busy(btn,true,'Saving…');
  const e={id:f.id,m:f.m,d:f.d,c:f.c,s:f.s,t:f.t,p:f.p,n:f.n,r:f.r,rd:f.rd,a:f.a,ca:f.ca};
  try{await saveExpense(e,pv);}catch(_){busy(btn,false,'Save');return;}
+ if(D.pays.cash&&!D.pays.cash.x){if(f.a==='cash')f.p='cash';else if(f.p==='cash')f.p=nonCashPay();}
  lsSet('pay',f.p);lsSet('acct',f.a);if(f.a!=='cash')lsSet('acctNC',f.a);if(f.p!=='cash')lsSet('payNC',f.p);
  const label=`${nf(f.m)} · ${f.d||sName(f.c,f.s)}`;
  if(pv)toast('Updated '+label,'',()=>saveExpense(pv,e).catch(()=>{}));else toast('Saved '+label,'',()=>delExpense(e).catch(()=>{}));
@@ -1652,23 +1704,13 @@ const reqAmt=id=>{const m=parseAmt(val(id));if(!(m>0)){toast('Enter an amount gr
 function recForm(id){
  const r=id?D.rec[id]:{n:'',m:0,c:'bills',s:'rent',p:'transfer',f:'m',st:D.T};const c=D.cats[r.c]?r.c:catsSorted()[0][0];
  formSheet(id?'Edit recurring payment':'New recurring payment',`${fld('rn','Name',r.n,'data-focus placeholder="Rent, Batelco package, Netflix…" maxlength="60"')}<div class="r2">${fld('rm','Amount ('+esc(D.P.cur)+')',inputAmt(+r.m),'inputmode="decimal"')}${sel('rf','Repeats',Object.entries(FREQ).map(([k,v])=>`<option value="${k}"${r.f===k?' selected':''}>${v}</option>`).join(''))}</div>
- <div class="r2">${sel('rc','Category',catOpts(c))}${sel('rs','Subcategory',subOpts(c,r.s))}</div><div class="r2">${sel('rp','Payment',payOpts(r.p))}${sel('ra','Paid from',acctOpts(aOk(r.a)?r.a:defAcct('acctNC')))}</div>
+ <div class="r2">${sel('rc','Category',catOpts(c))}${sel('rs','Subcategory',subOpts(c,r.s))}</div>${sel('ra','Paid from',acctOpts(aOk(r.a)?r.a:defAcct('acctNC')))}
  <div class="r2">${fld('rst',id?'Next due date':'First due date',r.st,'type="date"')}${fld('re','Ends on (optional)',r.end||'','type="date"')}</div>${id?`<label class="row sm" style="margin:4px 0 8px"><input type="checkbox" id="roff"${r.off?' checked':''}> Paused — no reminders</label>`:''}`,'Save',async()=>{
   const m=reqAmt('rm');if(m===null)return;const n=val('rn').trim();if(!n){toast('Give it a name.','w');return;}
   const st=val('rst')||D.T;const rid=id||slug(n);
-  await cfgSet('rec',{list:{[rid]:{n,m,c:val('rc'),s:val('rs'),p:val('rp'),a:val('ra'),f:val('rf'),st,end:val('re'),off:id&&$('#roff').checked?1:0,x:0}}});
+  await cfgSet('rec',{list:{[rid]:{n,m,c:val('rc'),s:val('rs'),p:payFor(val('ra'),r.p),a:val('ra'),f:val('rf'),st,end:val('re'),off:id&&$('#roff').checked?1:0,x:0}}});
   closeSheet();toast('Recurring payment saved');
  },id?`<button type="button" class="btn ghost bad grow" data-act="recDel" data-id="${esc(id)}">Delete</button>`:'');
-}
-function incForm(id){
- const ex=id?D.inc.find(i=>i.id===id):null,types=['Salary','Bonus','Other income'];if(ex&&!types.includes(ex.d))types.push(ex.d);
- formSheet(ex?'Edit income':'Add income',`<div class="amtbox"><span>${esc(D.P.cur)}</span><input id="im" inputmode="decimal" placeholder="${nf(0)}" value="${inputAmt(ex?ex.m:+D.P.income)}" data-focus aria-label="Amount"></div>${sel('il','Type',types.map(x=>`<option${ex&&ex.d===x?' selected':''}>${esc(x)}</option>`).join(''))}${fld('it','Date',ex?ex.t.slice(0,10):D.T,'type="date"')}${acctPick('ia','Paid into',ex?acctOf(ex):defAcct('inA'))}`,ex?'Save changes':'Save income',async()=>{
-  const m=reqAmt('im');if(m===null)return;const t=val('it')||D.T,nid=ex?ex.id:uid();
-  await upsert(mPath(ymOf(t)),{inc:{[nid]:{m,d:val('il'),t,a:val('ia'),x:0,ca:(ex&&ex.ca)||iso()}}});
-  if(ex&&ex.ym!==ymOf(t))await upsert(mPath(ex.ym),{inc:{[nid]:{x:1}}});
-  lsSet('inA',val('ia'));
-  closeSheet();toast(ex?'Income updated: '+nf(m):'Income saved');
- },ex?`<button type="button" class="btn ghost bad grow" data-act="incDel" data-id="${esc(ex.id)}" data-ym="${ex.ym}">Delete</button>`:'');
 }
 function goalForm(id){
  const g=id?D.goals[id]:{n:'',target:0,by:''};
@@ -1724,8 +1766,8 @@ async function saveFile(name,data){
  catch(e){if(e&&e.code==='declined')return;toast(e&&e.code==='host_unavailable'?'This app cannot save files — open the page in a browser to download.':'Could not save the file'+(e&&e.message?': '+e.message:'.'),'b');}
 }
 const amtN=m=>Math.round(m)/1000;
-const txRowX=e=>[e.t.slice(0,10),e.d,cName(e.c),sName(e.c,e.s),pName(e.p),amtN(e.m),isWant(e)?'Want':'Need',e.n,e.r?'Recurring':'',aName(acctShow(e))];
-const TXH=['Date','Description','Category','Subcategory','Payment','Amount','Need/Want','Notes','Type','Paid from'];
+const txRowX=e=>[e.t.slice(0,10),e.d,cName(e.c),sName(e.c,e.s),amtN(e.m),isWant(e)?'Want':'Need',e.n,e.r?'Recurring':'',aName(acctShow(e))];
+const TXH=['Date','Description','Category','Subcategory','Amount','Need/Want','Notes','Type','Paid from'];
 async function xlsxBook(sheets,name){
  toast('Preparing '+name+'…');
  try{await lib('xlsx');}catch(e){toast('Could not load the Excel tool. Check your connection and try again.','b');return;}
@@ -1744,12 +1786,12 @@ function repSheets(){
   ['Frequent',[['Item','Times','Total'],...R.freq.map(f=>[f.label,f.n,amtN(f.m)])],[2]],
   ['Budgets',[['Budget','Spent','Limit','Used %','Status'],...R.bl.map(b=>[b.name,amtN(b.spent),amtN(b.lim),Math.round(b.st.p),LV[b.st.lvl]])],[1,2]],
   ['Petrol',[['Date','Amount'],...R.pet.list.slice().reverse().map(e=>[e.t.slice(0,10),amtN(e.m)])],[1]],
-  ['Transactions',[TXH,...R.L.map(txRowX)],[5]]];}
+  ['Transactions',[TXH,...R.L.map(txRowX)],[4]]];}
  const R=yrep(r.y);return[['Summary',[['Yearly review',String(R.y)],['Currency',D.P.cur],['Total spending',amtN(R.tot)],['Transactions',R.L.length],['Food total',amtN(R.food)],['Petrol fill-ups',R.pet.n],['Petrol total',amtN(R.pet.m)],['Mobile total',amtN(R.mob)],['Kept from income',amtN(R.svT)],['',''],...R.say.map(s=>['',s])],[1]],
   ['Months',[['Month','Spent','Income','Kept'],...R.months.map(m=>[ymLabel(m.ym),amtN(m.t),amtN(m.inc),m.sv===null?'':amtN(m.sv)])],[1,2,3]],
   ['Categories',[['Category','Spent','Share %','Transactions'],...R.cats.map(c=>[c.name,amtN(c.m),Math.round(c.p),c.n])],[1]],
   ['Subcategories',[['Subcategory','Category','Spent','Times'],...R.subs.map(s=>[s.name,s.cat,amtN(s.m),s.n])],[2]],
-  ['Transactions',[TXH,...R.L.map(txRowX)],[5]]];
+  ['Transactions',[TXH,...R.L.map(txRowX)],[4]]];
 }
 const pdfT=s=>String(s??'').replace(/−/g,'-').replace(/[▲]/g,'+').replace(/[▼]/g,'-').replace(/[›]/g,'>').replace(/…/g,'...').replace(/[“”]/g,'"').replace(/[‘’]/g,"'").replace(/[—–]/g,'-').replace(/[^\x20-\x7E -ÿ]/g,'');
 async function exportPdf(){
@@ -1820,7 +1862,7 @@ const A={
  tplPick:a=>{const t=ctx.tpl[+a.dataset.i];if(!t)return;$('#xa').value=inputAmt(t.m);$('#xd').value=t.d;setCat(t.c,t.s);ctx.f.manual=true;if(t.p&&D.pays[t.p])A.payPick({dataset:{k:t.p}});updImpact();},
  sugPick:a=>{const o=ctx.sug[+a.dataset.i];if(!o)return;$('#xd').value=o.d;setCat(o.c,o.s);ctx.f.manual=true;if(o.p&&D.pays[o.p])A.payPick({dataset:{k:o.p}});if(!$('#xa').value&&o.m)$('#xa').value=inputAmt(o.m);$('#xsug').hidden=true;updImpact();},
  payPick:a=>{const k=a.dataset.k;ctx.f.p=k;$$('#xp .chip').forEach(b=>{const on=b.dataset.k===k;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);});
-  if(!a.dataset.nl&&ctx.type==='exp'&&$('#xsrc')){if(k==='cash'&&ctx.f.a!=='cash'&&aOk('cash'))A.srcPick({dataset:{k:'cash',nl:'1'}});else if(k!=='cash'&&ctx.f.a==='cash')A.srcPick({dataset:{k:defAcct('acctNC'),nl:'1'}});}},
+  if(!a.dataset.nl&&ctx.type==='exp'&&$('#xp')&&$('#xsrc')){if(k==='cash'&&ctx.f.a!=='cash'&&aOk('cash'))A.srcPick({dataset:{k:'cash',nl:'1'}});else if(k!=='cash'&&ctx.f.a==='cash')A.srcPick({dataset:{k:defAcct('acctNC'),nl:'1'}});}},
  dupOk:a=>{ctx.f.dupOk=true;submitExp(!!a.dataset.again);},
  xAgain:()=>submitExp(true),
  xDel:async()=>{const e=ctx.f.prev;if(!e)return;try{await delExpense(e);}catch(_){return;}closeSheet();toast('Deleted '+nf(e.m)+' · '+(e.d||sName(e.c,e.s)),'',()=>restoreExpense(e).catch(()=>{}));},
@@ -1860,10 +1902,10 @@ const A={
  skipDue:async a=>{await cfgSet('rec',{list:{[a.dataset.id]:{skip:{[a.dataset.d]:1}}}});toast('Skipped this payment.');},
  recNew:()=>recForm(),recEdit:a=>D.rec[a.dataset.id]&&D.rec[a.dataset.id].kind==='loan'?loanForm(a.dataset.id):recForm(a.dataset.id),
  recDel:async a=>{if(!await ask('Delete this recurring payment?','Past payments you confirmed stay in your history. Only future reminders stop.','Delete',1))return;await cfgSet('rec',{list:{[a.dataset.id]:{x:1,off:1}}});toast('Recurring payment deleted');},
- incNew:()=>incForm(),incEdit:a=>incForm(a.dataset.id),
+ 
  salOff:a=>{S.ui.salOff=Math.min(0,(S.ui.salOff||0)+ +a.dataset.d);render();},
- salRec:async()=>{const C=cycle(0),t=C.a<=D.T?C.a:D.T;await upsert(mPath(ymOf(t)),{inc:{[uid()]:{m:+D.P.income,d:'Salary',t,a:defAcct('inA'),ca:iso()}}});toast('Salary of '+nf(+D.P.income)+' recorded for '+shortD(t));},
- incQuick:async()=>{const id=uid();await upsert(mPath(ymOf(D.T)),{inc:{[id]:{m:+D.P.income,d:'Salary',t:D.T,a:defAcct('inA'),ca:iso()}}});toast('Salary recorded');},
+ salRec:async()=>{const C=cycle(0),t=C.a<=D.T?C.a:D.T;await upsert(mPath(ymOf(t)),{inc:{[uid()]:{m:+D.P.income,d:'Salary',t,a:defAcct('inAS'),ca:iso()}}});toast('Salary of '+nf(+D.P.income)+' recorded for '+shortD(t));},
+ incQuick:async()=>{const id=uid();await upsert(mPath(ymOf(D.T)),{inc:{[id]:{m:+D.P.income,d:'Salary',t:D.T,a:defAcct('inAS'),ca:iso()}}});toast('Salary recorded');},
  incDel:async a=>{if(!await ask('Delete this income entry?','It will no longer count toward this month\'s savings.','Delete',1))return;await upsert(mPath(a.dataset.ym),{inc:{[a.dataset.id]:{x:1}}});},
  goalNew:()=>goalForm(),goalEdit:a=>goalForm(a.dataset.id),goalAdd:a=>goalAddForm(a.dataset.id),
  goalDel:async a=>{if(!await ask('Delete this goal?','Its progress will be hidden. Your expenses are not affected.','Delete',1))return;await cfgSet('goals',{list:{[a.dataset.id]:{x:1}}});toast('Goal deleted');},
@@ -1880,13 +1922,13 @@ const A={
  startDemo:async a=>{busy(a,true,'Creating demo data…');try{await loadDemo((n,t)=>{a.textContent=`Creating demo data… ${n}/${t}`;});location.hash='home';}catch(_){busy(a,false,'Explore demo data');}},
  exitDemo:async a=>{if(!await ask('Remove demo data?','This deletes the sample data and takes you to your own (real) data. Your real expenses are not touched.','Remove demo data'))return;toast('Removing demo data…');try{await removeDemo();toast('Demo data removed. You are now using your real data.');location.hash='home';}catch(_){}},
  expPdf:()=>exportPdf(),expXlsx:()=>{const r=S.ui.rep;xlsxBook(repSheets(),r.k==='m'?`Spending report ${r.ym}.xlsx`:`Spending review ${r.y}.xlsx`);},
- expList:()=>{const{l}=actFiltered();xlsxBook([['Transactions',[TXH,...l.map(txRowX)],[5]]],`Transactions ${D.T}.xlsx`);},
- expAll:()=>xlsxBook([['Transactions',[TXH,...D.all.map(txRowX)],[5]],['Income',[['Date','Type','Amount','Paid into'],...D.inc.map(i=>[i.t,i.d,amtN(i.m),aName(acctOf(i))])],[2]]],`All transactions ${D.T}.xlsx`),
+ expList:()=>{const{l}=actFiltered();xlsxBook([['Transactions',[TXH,...l.map(txRowX)],[4]]],`Transactions ${D.T}.xlsx`);},
+ expAll:()=>xlsxBook([['Transactions',[TXH,...D.all.map(txRowX)],[4]],['Income',[['Date','Type','From','Amount','Paid into','Note'],...D.inc.map(i=>[i.t,i.d,i.f||'',amtN(i.m),aName(acctOf(i)),i.n||''])],[3]]],`All transactions ${D.T}.xlsx`),
  expCsv:()=>saveFile(`Transactions ${D.T}.csv`,'﻿'+[TXH,...D.all.map(txRowX)].map(r=>r.map(csvCell).join(',')).join('\r\n')),
  backup:()=>saveFile(`Spend Control backup ${D.T}.json`,JSON.stringify({app:'spend-control',v:1,exportedAt:iso(),space:S.mode,cfg:S.cfg,months:S.months},null,1)),
  inst:async a=>{try{const r=await (a.dataset.open?S.desk.install.open():S.desk.install.request());if(r==='installed'||r==='opened')toast(r==='opened'?'Opened the app.':'Installing — Claude will confirm.');renderInstall();}catch(e){toast('Could not install: '+(e&&e.message||'unknown error'),'b');}}
 };
-Object.assign(A,LOAN_ACTS,MONEY_ACTS,PLAN_ACTS);
+Object.assign(A,LOAN_ACTS,MONEY_ACTS,PLAN_ACTS,INC_ACTS);
 const CH={
  actPer:el=>{S.ui.act.per=el.value;S.ui.actLim=250;renderAct();},actCat:el=>{S.ui.act.cat=el.value;renderAct();},actPay:el=>{S.ui.act.pay=el.value;renderAct();},actAcc:el=>{S.ui.act.acc=el.value;renderAct();},
  stA:el=>{if(el.value){S.ui.st.a=el.value;render();}},stB:el=>{if(el.value){S.ui.st.b=el.value;render();}},
@@ -1908,7 +1950,7 @@ const CH={
   try{
    for(const[ym,d] of ms){const items=Object.entries(d.items||{}).filter(([,e])=>e&&typeof e.m==='number'&&typeof e.t==='string');
     for(let i=0;i<items.length;i+=300){const chunk=Object.fromEntries(items.slice(i,i+300).map(([id,e])=>[id,{m:Math.round(e.m),d:String(e.d||''),c:String(e.c||''),s:String(e.s||''),t:String(e.t),p:String(e.p||''),n:String(e.n||''),r:String(e.r||''),rd:String(e.rd||''),a:String(e.a||''),x:e.x|0,ca:String(e.ca||''),ua:String(e.ua||''),xt:String(e.xt||'')}]));await upsert(mPath(ym),{items:chunk});}
-    const inc=Object.fromEntries(Object.entries(d.inc||{}).filter(([,i])=>i&&typeof i.m==='number').map(([id,i])=>[id,{m:Math.round(i.m),d:String(i.d||'Income'),t:String(i.t||ym+'-01'),a:String(i.a||''),x:i.x|0}]));
+    const inc=Object.fromEntries(Object.entries(d.inc||{}).filter(([,i])=>i&&typeof i.m==='number').map(([id,i])=>[id,{m:Math.round(i.m),d:String(i.d||'Income'),t:String(i.t||ym+'-01'),a:String(i.a||''),f:String(i.f||'').slice(0,60),n:String(i.n||'').slice(0,140),x:i.x|0}]));
     if(Object.keys(inc).length)await upsert(mPath(ym),{inc});}
    for(const k of['prefs','cats','budgets','rec','goals','wish','lend','acct'])if(data.cfg&&data.cfg[k]&&typeof data.cfg[k]==='object')await upsert(cPath(k),data.cfg[k]);
    toast('Backup restored.');
