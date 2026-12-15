@@ -1,6 +1,6 @@
 // Spend Control service worker: keeps the app itself available offline.
 // Your data is never cached here; it lives in the app's own storage and your cloud database.
-const VERSION = 'sc-v3';
+const VERSION = 'sc-v6';
 const SHELL = ['./', 'index.html', 'config.js', 'manifest.webmanifest', 'supabase.js',
   'icon-192.png', 'icon-512.png', 'apple-touch-icon.png',
   'inter-latin-400-normal.woff2', 'inter-latin-500-normal.woff2', 'inter-latin-600-normal.woff2', 'inter-latin-700-normal.woff2',
