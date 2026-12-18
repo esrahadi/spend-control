@@ -33,6 +33,7 @@ input,select,textarea{width:100%;min-height:44px;padding:10px 12px;border-radius
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 .acg{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin:0 0 16px}.acc h2{display:flex;align-items:center;gap:8px;font-size:17px}.acd{display:inline-block;width:10px;height:10px;border-radius:50%;flex:none}.acc-b{display:block;font:300 34px/1.1 var(--fd);letter-spacing:-.02em;margin:-4px 0 6px}.acc details{margin-top:8px}.acc summary{cursor:pointer;color:var(--mu);font-size:13px;min-height:36px;display:flex;align-items:center;gap:6px;list-style:none}.acc summary::-webkit-details-marker{display:none}.acc summary::before{content:'›';font-size:17px;line-height:1;transition:transform .15s}.acc details[open] summary::before{transform:rotate(90deg)}.acc table{margin-top:6px}
 .xsw{margin:-2px 0 14px}.xsw .chip{min-width:88px;justify-content:center}
+.hsw{margin:-4px 0 12px}.hsw .chip{min-width:72px;justify-content:center}.dnav{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:0 0 8px}.dnav .ib{font-size:26px;line-height:1;background:var(--p2);color:var(--ink)}.dnav .ib:disabled{opacity:.35}.hero .lnk{background:none;border:0;color:var(--ro);font-weight:600;padding:10px 6px;min-height:44px;cursor:pointer;font-size:14px}.dnav input[type=date]{width:auto;min-width:150px;min-height:44px;padding:8px 12px}
 </style>
 </head>
 <body>
@@ -766,16 +767,7 @@ V.home=()=>{
  if(!D.P.income&&!D.inc.length)al.push(`<div class="al"><i></i><span>Add your income to track how much you actually save.</span><a href="#savings">Add income</a></div>`);
  const ins=insights(ym).slice(0,3);
  const recent=D.all.slice(0,8);
- return`<section class="hero"><div>
-  <p class="mu">${ymLabel(ym)} · spent so far</p>
-  <div class="big"><small>${esc(D.P.cur)}</small>${nf(M.all)}</div>
-  ${lim?`${prog(st,1)}<p class="meta">${nf(M.all)} of your <b>${nf(lim)}</b> limit · <b class="tl l${st.lvl}">${st.left>=0?nf(st.left)+' left':nf(-st.left)+' over'}</b> · ${left} day${left>1?'s':''} to go</p>`:`<p class="meta">No monthly limit yet — <a href="#budgets">set one</a> to see what's left.</p>`}
- </div><div class="kp">
-  ${kpi('Safe to spend today',lim?nf(Math.max(0,allow-tS)):'—',lim?`daily allowance ${nf(allow)}`:'needs a monthly limit')}
-  ${kpi('Spent today',nf(tS),`${tL.length} purchase${tL.length===1?'':'s'}`)}
-  ${kpi('Saved this month',inc.m?`<span class="${saved<0?'tl l4':''}">${nf(saved)}</span>`:'—',inc.m?`${tg?'target '+nf(tg):'no target set'}${inc.est?' · expected income':''}`:'add your income')}
-  ${kpi('Biggest category',cats[0]?esc(cats[0].name):'—',cats[0]?`${nf(cats[0].v)} · ${cats[0].sub} of spending`:'')}
- </div></section>
+ return`${homeHero({ym,M,lim,st,left,allow,tS,tL,inc,tg,saved,cats})}
  ${al.length?`<div class="alerts">${al.join('')}</div>`:''}
  ${homeMoney()}${homeSalary()}
  <div class="grid g2">
@@ -806,14 +798,14 @@ V.activity=()=>{
  const u=S.ui.act;
  return`<div class="card" style="margin-bottom:14px"><div class="form-grid">
   <div><label class="lb" for="aq">Search</label><input id="aq" data-in="actQ" type="search" placeholder="Coffee, petrol, notes…" value="${esc(u.q)}" autocomplete="off"></div>
-  <div><label class="lb" for="ap">Period</label><select id="ap" data-ch="actPer">${[['month','This month'],['last','Last month'],['7','Last 7 days'],['30','Last 30 days'],['year','This year'],['all','All time']].map(([v,l])=>`<option value="${v}"${u.per===v?' selected':''}>${l}</option>`).join('')}</select></div>
+  <div><label class="lb" for="ap">Period</label><select id="ap" data-ch="actPer">${[...(u.per==='day'?[['day',dayL(u.d||D.T)]]:[]),['month','This month'],['last','Last month'],['7','Last 7 days'],['30','Last 30 days'],['year','This year'],['all','All time']].map(([v,l])=>`<option value="${v}"${u.per===v?' selected':''}>${l}</option>`).join('')}</select></div>
   <div><label class="lb" for="ac">Category</label><select id="ac" data-ch="actCat"><option value="">All categories</option>${catsSorted(true).map(([k,v])=>`<option value="${esc(k)}"${u.cat===k?' selected':''}>${esc(v.n)}</option>`).join('')}</select></div>
   <div><label class="lb" for="aac">Account</label><select id="aac" data-ch="actAcc"><option value="">All accounts</option>${acctsSorted(true).map(([k,v])=>`<option value="${esc(k)}"${u.acc===k?' selected':''}>${esc(v.n)}${v.x?' (removed)':''}</option>`).join('')}</select></div>
  </div></div><div id="actOut"></div>`;
 };
 function actFiltered(){
  const u=S.ui.act,T=D.T;let a='0000-01-01',b='9999-12-31';
- if(u.per==='month'){a=ymOf(T)+'-01';b=T;}else if(u.per==='last'){const p=ymAdd(ymOf(T),-1);a=p+'-01';b=p+'-'+pad(dimYm(p));}else if(u.per==='7'){a=addD(T,-6);b=T;}else if(u.per==='30'){a=addD(T,-29);b=T;}else if(u.per==='year'){a=T.slice(0,4)+'-01-01';b=T;}
+ if(u.per==='month'){a=ymOf(T)+'-01';b=T;}else if(u.per==='last'){const p=ymAdd(ymOf(T),-1);a=p+'-01';b=p+'-'+pad(dimYm(p));}else if(u.per==='7'){a=addD(T,-6);b=T;}else if(u.per==='30'){a=addD(T,-29);b=T;}else if(u.per==='year'){a=T.slice(0,4)+'-01-01';b=T;}else if(u.per==='day'){a=b=u.d||T;}
  const q=norm(u.q);
  const l=exIn(a,b).filter(e=>(!u.cat||e.c===u.cat)&&(!u.acc||acctShow(e)===u.acc)&&(!q||norm([e.d,e.n,cName(e.c),sName(e.c,e.s),pName(e.p),aName(acctShow(e)),nf(e.m)].join(' ')).includes(q)));
  return{l,a,b};
@@ -1484,6 +1476,45 @@ const INC_ACTS={
   if(ia&&!ia.dataset.touched&&incAKey(was)!==incAKey(k)){const nk=defAcct(incAKey(k)),ch=$(`#sf [data-for=ia] .chip[data-k="${nk}"]`);if(ch){A.acctSet(ch);delete ia.dataset.touched;}}if(k==='Salary'&&im&&!im.value.trim()&&+D.P.income)im.value=inputAmt(+D.P.income);const h=$('#ifH');if(h)h.hidden=k!=='From someone';if(k==='From someone'&&$('#if')&&!$('#if').value)$('#if').focus();},
  swExp:()=>openExpense(),swInc:()=>incForm()
 };
+/* home: "spent so far" card — by month or by any single day */
+function homeUI(){if(!S.ui.home)S.ui.home={mode:lsGet('homeMode')==='day'?'day':'month',d:D.T};if(!S.ui.home.d||S.ui.home.d>D.T)S.ui.home.d=D.T;return S.ui.home;}
+const longDay=d=>pd(d).toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:pd(d).getFullYear()===pd(D.T).getFullYear()?undefined:'numeric'});
+function homeHero(H){
+ const u=homeUI(),cur=esc(D.P.cur);
+ const sw=`<div class="chips hsw" role="group" aria-label="Show spending for">${[['day','Day'],['month','Month']].map(([k,l])=>`<button type="button" class="chip${u.mode===k?' on':''}" data-act="homeMode" data-k="${k}" aria-pressed="${u.mode===k}">${l}</button>`).join('')}</div>`;
+ if(u.mode!=='day')return`<section class="hero"><div>${sw}
+  <p class="mu">${ymLabel(H.ym)} · spent so far</p>
+  <div class="big"><small>${cur}</small>${nf(H.M.all)}</div>
+  ${H.lim?`${prog(H.st,1)}<p class="meta">${nf(H.M.all)} of your <b>${nf(H.lim)}</b> limit · <b class="tl l${H.st.lvl}">${H.st.left>=0?nf(H.st.left)+' left':nf(-H.st.left)+' over'}</b> · ${H.left} day${H.left>1?'s':''} to go</p>`:`<p class="meta">No monthly limit yet — <a href="#budgets">set one</a> to see what's left.</p>`}
+ </div><div class="kp">
+  ${kpi('Safe to spend today',H.lim?nf(Math.max(0,H.allow-H.tS)):'—',H.lim?`daily allowance ${nf(H.allow)}`:'needs a monthly limit')}
+  ${kpi('Spent today',nf(H.tS),`${H.tL.length} purchase${H.tL.length===1?'':'s'}`)}
+  ${kpi('Saved this month',H.inc.m?`<span class="${H.saved<0?'tl l4':''}">${nf(H.saved)}</span>`:'—',H.inc.m?`${H.tg?'target '+nf(H.tg):'no target set'}${H.inc.est?' · expected income':''}`:'add your income')}
+  ${kpi('Biggest category',H.cats[0]?esc(H.cats[0].name):'—',H.cats[0]?`${nf(H.cats[0].v)} · ${H.cats[0].sub} of spending`:'')}
+ </div></section>`;
+ const T=D.T,d=u.d,L=exIn(d,d).slice().sort((a,b)=>a.t<b.t?1:-1),s=sumM(L),dym=ymOf(d),dom=+d.slice(8);
+ const mtd=sumM(exIn(dym+'-01',d)),avg=mtd/dom,want=sumM(L.filter(isWant)),need=s-want,cats=catRows(L,'drill');
+ const cmp=!s?'Nothing recorded on this day.':dom<3?'':Math.abs(s-avg)<0.0005?`Right on your daily average for ${monL(dym)}.`:`<b class="${s>avg?'tl l3':''}">${nf(Math.abs(s-avg))} ${s>avg?'more':'less'}</b> than your daily average for ${monL(dym)} (${nf(avg)}).`;
+ const lim=bget('all'),dayLim=lim?lim/dimYm(dym):0;
+ return`<section class="hero"><div>${sw}
+  <div class="dnav"><button class="ib" type="button" data-act="homeDay" data-k="-1" aria-label="Previous day">‹</button><input type="date" id="hdD" data-ch="homeDate" value="${d}" max="${T}" aria-label="Choose a day"><button class="ib" type="button" data-act="homeDay" data-k="1"${d>=T?' disabled':''} aria-label="Next day">›</button>${d!==T?`<button class="lnk" type="button" data-act="homeDay" data-k="0">Today</button>`:''}</div>
+  <p class="mu">${d===T?'Today':d===addD(T,-1)?'Yesterday':esc(longDay(d))} · spent</p>
+  <div class="big"><small>${cur}</small>${nf(s)}</div>
+  <p class="meta">${L.length} purchase${L.length===1?'':'s'}${cmp?' · '+cmp:''}</p>
+  ${L.length?`<div class="tx" style="margin-top:12px">${L.slice(0,6).map(txRow).join('')}</div>${L.length>6?`<button class="lnk" type="button" data-act="homeDayAll" style="margin-top:6px">See all ${L.length} on Activity</button>`:''}`:`<p class="mu sm" style="margin-top:10px">${d===T?'Nothing spent yet today.':'No expenses recorded on this day.'}</p>`}
+ </div><div class="kp">
+  ${kpi(d===T?'Month so far':monL(dym)+' up to this day',nf(mtd),`daily average ${nf(avg)}`)}
+  ${kpi('Needs · wants',s?`${nf(need)}<span class="mu" style="font-size:.6em"> · ${nf(want)}</span>`:'—',s?`${Math.round(pct(want,s))}% on wants`:'')}
+  ${kpi('Biggest category',cats[0]?esc(cats[0].name):'—',cats[0]?`${nf(cats[0].v)} · ${cats[0].sub} of the day`:'')}
+  ${kpi(lim?'Daily share of your limit':'Daily limit',lim?`<span class="${s>dayLim?'tl l3':''}">${nf(dayLim)}</span>`:'—',lim?(s>dayLim?`${nf(s-dayLim)} over`:`${nf(dayLim-s)} under`):'set a monthly limit')}
+ </div></section>`;
+}
+const HOME_ACTS={
+ homeMode:a=>{const u=homeUI();u.mode=a.dataset.k==='day'?'day':'month';lsSet('homeMode',u.mode);render();},
+ homeDay:a=>{const u=homeUI(),k=+a.dataset.k;u.d=k===0?D.T:addD(u.d,k);if(u.d>D.T)u.d=D.T;render();},
+ homeDayAll:()=>{const u=homeUI();Object.assign(S.ui.act,{per:'day',d:u.d,q:'',cat:'',acc:''});location.hash='#activity';}
+};
+const HOME_CH={homeDate:el=>{if(!/^\d{4}-\d{2}-\d{2}$/.test(el.value))return;const u=homeUI();u.d=el.value>D.T?D.T:el.value;el.blur();render();}};
 /* reports */
 function rep(ym){
  const C=monthCompare(ym),L=C.l,PL=C.pl,tot=sumM(L),ptot=sumM(PL),ch=chg(tot,ptot);
@@ -1928,7 +1959,7 @@ const A={
  backup:()=>saveFile(`Spend Control backup ${D.T}.json`,JSON.stringify({app:'spend-control',v:1,exportedAt:iso(),space:S.mode,cfg:S.cfg,months:S.months},null,1)),
  inst:async a=>{try{const r=await (a.dataset.open?S.desk.install.open():S.desk.install.request());if(r==='installed'||r==='opened')toast(r==='opened'?'Opened the app.':'Installing — Claude will confirm.');renderInstall();}catch(e){toast('Could not install: '+(e&&e.message||'unknown error'),'b');}}
 };
-Object.assign(A,LOAN_ACTS,MONEY_ACTS,PLAN_ACTS,INC_ACTS);
+Object.assign(A,LOAN_ACTS,MONEY_ACTS,PLAN_ACTS,INC_ACTS,HOME_ACTS);
 const CH={
  actPer:el=>{S.ui.act.per=el.value;S.ui.actLim=250;renderAct();},actCat:el=>{S.ui.act.cat=el.value;renderAct();},actPay:el=>{S.ui.act.pay=el.value;renderAct();},actAcc:el=>{S.ui.act.acc=el.value;renderAct();},
  stA:el=>{if(el.value){S.ui.st.a=el.value;render();}},stB:el=>{if(el.value){S.ui.st.b=el.value;render();}},
@@ -2012,6 +2043,7 @@ document.addEventListener('change',ev=>{
  const el=ev.target;
  if(el.id==='xc'){ctx.f.manual=true;$('#xs').innerHTML=subOpts(el.value);updImpact();return;}
  if(el.id==='xs'){ctx.f.manual=true;updImpact();return;}
+ if(el.dataset&&HOME_CH[el.dataset.ch]){HOME_CH[el.dataset.ch](el);return;}
  const k=el.dataset&&el.dataset.ch;if(k&&CH[k])CH[k](el);
 });
 document.addEventListener('submit',ev=>{
